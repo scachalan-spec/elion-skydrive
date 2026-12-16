@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="商行刷题">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231d4ed8'/%3E%3Ctext x='64' y='84' font-family='sans-serif' font-weight='700' font-size='64' text-anchor='middle' fill='%23ffffff'%3E%E5%95%86%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231d4ed8'/%3E%3Ctext x='90' y='118' font-family='sans-serif' font-weight='700' font-size='88' text-anchor='middle' fill='%23ffffff'%3E%E5%95%86%3C/text%3E%3C/svg%3E">
+<title>商业银行业务与经营 · 顺序刷题工作台</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --surface-2: #f1efe9;
+    --border: #e4e1d8;
+    --border-strong: #cfc9bc;
+    --text: #1c1b18;
+    --text-muted: #666259;
+    --text-subtle: #8c877c;
+    --accent: #1d4ed8;
+    --accent-soft: #eff4ff;
+    --accent-border: #bfdbfe;
+    --ok: #15803d;
+    --ok-soft: #ecfdf3;
+    --ok-border: #86efac;
+    --err: #b91c1c;
+    --err-soft: #fef2f2;
+    --err-border: #fca5a5;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --warn-border: #fcd34d;
+    --note-dot: #7c3aed;
+    --fav: #d97706;
+    --shadow: 0 1px 2px rgba(28, 27, 24, 0.05), 0 6px 20px rgba(28, 27, 24, 0.04);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --sidebar-w: 312px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #121316;
+    --surface: #1a1c21;
+    --surface-2: #22252c;
+    --border: #2c303a;
+    --border-strong: #3d4352;
+    --text: #eceef2;
+    --text-muted: #a6adbb;
+    --text-subtle: #788091;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --accent-border: rgba(96, 165, 250, 0.42);
+    --ok: #4ade80;
+    --ok-soft: rgba(74, 222, 128, 0.13);
+    --ok-border: rgba(74, 222, 128, 0.4);
+    --err: #f87171;
+    --err-soft: rgba(248, 113, 113, 0.13);
+    --err-border: rgba(248, 113, 113, 0.4);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.12);
+    --warn-border: rgba(251, 191, 36, 0.35);
+    --note-dot: #a78bfa;
+    --fav: #fbbf24;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+    color: inherit;
+    touch-action: manipulation;
+  }
+
+  /* Top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 58px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .badge-accent {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 2px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .mode-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.06); background: var(--accent); border-color: var(--accent); }
+  .btn-ghost { border-color: transparent; background: transparent; }
+  .btn-ghost:hover { background: var(--surface-2); border-color: transparent; }
+  .btn-sm { padding: 4px 9px; font-size: 12.5px; }
+  .btn-icon { width: 34px; height: 34px; padding: 0; }
+
+  .jump-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px 6px 2px 9px;
+  }
+  .jump-box span { font-size: 12px; color: var(--text-muted); }
+  .jump-box input {
+    width: 54px;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Layout */
+  .layout {
+    display: flex;
+    height: calc(100vh - 58px);
+    height: calc(100dvh - 58px);
+    overflow: hidden;
+  }
+
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 58px 0 0 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 35;
+  }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: margin-left 0.2s ease;
+  }
+  .sidebar.collapsed {
+    margin-left: calc(var(--sidebar-w) * -1);
+  }
+
+  .sidebar-head {
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-wrap {
+    position: relative;
+  }
+  .search-input {
+    width: 100%;
+    padding: 7px 30px 7px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--text-subtle);
+    cursor: pointer;
+    font-size: 14px;
+    display: none;
+  }
+  .search-clear.show { display: block; }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 11.5px;
+    text-align: center;
+  }
+  .stat-cell b {
+    display: block;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-cell.ok b { color: var(--ok); }
+  .stat-cell.err b { color: var(--err); }
+  .stat-cell.note b { color: var(--note-dot); }
+
+  .grid-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 14px 20px;
+  }
+  .grid-section-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-subtle);
+    margin: 8px 0 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .grid-section-title:first-child { margin-top: 0; }
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .q-cell {
+    position: relative;
+    height: 35px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.12s;
+  }
+  .q-cell:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .q-cell.correct { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+  .q-cell.wrong { background: var(--err-soft); border-color: var(--err-border); color: var(--err); }
+  .q-cell.current {
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+    z-index: 1;
+  }
+  .q-cell .dot-note {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--note-dot);
+  }
+  .q-cell .dot-fav {
+    position: absolute;
+    bottom: 2px;
+    right: 3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--fav);
+  }
+
+  .legend {
+    padding: 8px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--surface);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .lg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Main stage */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 28px;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+  .q-type {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .tag-wrong {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--err-soft);
+    color: var(--err);
+    border: 1px solid var(--err-border);
+    font-weight: 600;
+  }
+  .q-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .q-stem {
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--text);
+    margin: 0 0 20px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .q-stem .money {
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.14s ease;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .opt:hover {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+  .opt-key {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .opt-text {
+    flex: 1;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .opt.is-correct {
+    background: var(--ok-soft);
+    border-color: var(--ok-border);
+  }
+  .opt.is-correct .opt-key {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+  .opt.is-wrong {
+    background: var(--err-soft);
+    border-color: var(--err-border);
+  }
+  .opt.is-wrong .opt-key {
+    background: var(--err);
+    border-color: var(--err);
+    color: #fff;
+  }
+  .opt-mark {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-left: auto;
+    padding-left: 8px;
+  }
+  .opt.is-correct .opt-mark { color: var(--ok); }
+  .opt.is-wrong .opt-mark { color: var(--err); }
+
+  /* Result & Answer Bar */
+  .answer-bar {
+    margin-top: 18px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .answer-bar.ok { background: var(--ok-soft); border-color: var(--ok-border); }
+  .answer-bar.err { background: var(--err-soft); border-color: var(--err-border); }
+  .answer-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .answer-summary strong { font-size: 15px; }
+
+  /* Analysis Card */
+  .analysis-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 26px;
+  }
+  .analysis-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .analysis-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .analysis-box {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 14.5px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .analysis-empty {
+    color: var(--text-subtle);
+    font-style: italic;
+  }
+  .analysis-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .analysis-textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--accent-border);
+    background: var(--surface);
+    outline: none;
+    resize: vertical;
+    line-height: 1.7;
+    font-size: 14.5px;
+  }
+  .analysis-textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .editor-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .editor-hint { font-size: 12px; color: var(--text-subtle); }
+
+  /* Bottom Navigation */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nav-bar .btn { padding: 9px 18px; font-size: 14px; }
+  .shortcut-hint {
+    font-size: 12px;
+    color: var(--text-subtle);
+    text-align: center;
+  }
+
+  /* Empty filter state */
+  .empty-state {
+    text-align: center;
+    padding: 56px 24px;
+    color: var(--text-muted);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 520px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .modal h3 { margin: 0; font-size: 16px; }
+  .modal p { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+  .modal-section {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .modal-section h4 { margin: 0; font-size: 13.5px; }
+  .modal-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #1c1b18;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 80;
+  }
+  [data-theme="dark"] .toast { background: #eceef2; color: #121316; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 900px) {
+    .topbar { padding: 0 10px; gap: 6px; }
+    .badge-accent { display: none; }
+    .brand-title { font-size: 14px; max-width: 112px; }
+    .top-actions { gap: 5px; }
+    .jump-box { padding: 2px 4px 2px 6px; }
+    .jump-box span { display: none; }
+    .jump-box input { width: 44px; font-size: 16px; }
+    .mode-btn { padding: 4px 7px; font-size: 12px; }
+    .sidebar {
+      position: fixed;
+      top: 58px;
+      bottom: 0;
+      left: 0;
+      width: min(84vw, 320px);
+      z-index: 40;
+      box-shadow: 8px 0 30px rgba(0, 0, 0, 0.18);
+    }
+    .sidebar.collapsed { margin-left: -100vw; }
+    .main { padding: 14px 12px calc(72px + env(safe-area-inset-bottom)); }
+    .card { padding: 16px 15px; }
+    .q-stem { font-size: 15.5px; }
+    .opt { padding: 12px 13px; font-size: 14.5px; }
+    .analysis-card { padding: 15px; }
+    .analysis-textarea, .search-input { font-size: 16px; }
+    .nav-bar .btn { flex: 1; padding: 11px 12px; }
+    .shortcut-hint { display: none; }
+  }
+  @media (max-width: 480px) {
+    .brand-title { display: none; }
+    #dataBtn { padding: 6px 8px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button class="btn btn-icon" id="toggleSidebarBtn" title="展开/收起题号导航">☰</button>
+    <div class="brand-title" id="courseTitle">商业银行业务与经营</div>
+    <span class="badge badge-accent" id="totalBadge">共 241 题 · 顺序刷题</span>
+  </div>
+  <div class="top-actions">
+    <div class="jump-box" title="输入题号按回车直达">
+      <span>跳至</span>
+      <input type="number" id="jumpInput" min="1" placeholder="题号">
+      <button class="btn btn-sm btn-ghost" id="jumpBtn" style="padding:2px 6px;">Go</button>
+    </div>
+    <div class="mode-switch" role="tablist">
+      <button class="mode-btn active" id="modePractice" data-mode="practice">刷题模式</button>
+      <button class="mode-btn" id="modeStudy" data-mode="study">背题模式</button>
+    </div>
+    <button class="btn btn-sm" id="dataBtn">导入/备份</button>
+    <button class="btn btn-icon" id="themeBtn" title="切换浅色/暗黑护眼模式">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="search-wrap">
+        <input class="search-input" id="searchInput" type="text" placeholder="搜索题干、选项、解析关键词...">
+        <button class="search-clear" id="searchClear" title="清空搜索">×</button>
+      </div>
+      <div class="filter-pills" id="filterPills">
+        <button class="pill active" data-filter="all">全部</button>
+        <button class="pill" data-filter="single">单选</button>
+        <button class="pill" data-filter="judge">判断</button>
+        <button class="pill" data-filter="todo">未做</button>
+        <button class="pill" data-filter="wrong">错题</button>
+        <button class="pill" data-filter="fav">收藏</button>
+        <button class="pill" data-filter="hasNote">有解析</button>
+        <button class="pill" data-filter="noNote">无解析</button>
+      </div>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-cell"><b id="stDone">0</b>已刷</div>
+      <div class="stat-cell ok"><b id="stOk">0</b>答对</div>
+      <div class="stat-cell err"><b id="stErr">0</b>错题</div>
+      <div class="stat-cell note"><b id="stNote">0</b>有解析</div>
+    </div>
+
+    <div class="grid-scroll" id="gridScroll"></div>
+
+    <div class="legend">
+      <span><i class="lg-dot" style="background:var(--ok)"></i>答对</span>
+      <span><i class="lg-dot" style="background:var(--err)"></i>答错</span>
+      <span><i class="lg-dot" style="background:var(--note-dot)"></i>有解析</span>
+      <span><i class="lg-dot" style="background:var(--fav)"></i>已收藏</span>
+    </div>
+  </aside>
+
+  <main class="main" id="mainScroll">
+    <div class="stage" id="stage"></div>
+  </main>
+</div>
+
+<!-- Data / Backup / Merge Modal -->
+<div class="modal-backdrop" id="dataModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>数据管理（备份 · 恢复 · 合并补题）</h3>
+      <button class="btn btn-icon btn-ghost" id="closeModalBtn">✕</button>
+    </div>
+    <p>你的做题进度、错题本、收藏和自定义解析均自动保存在当前浏览器本地。建议定期导出备份，避免清理浏览器缓存后丢失。</p>
+
+    <div class="modal-section">
+      <h4>1. 解析与刷题进度备份</h4>
+      <div class="modal-row">
+        <button class="btn btn-primary btn-sm" id="exportBackupBtn">导出备份 JSON（含自定义解析）</button>
+        <button class="btn btn-sm" id="importBackupBtn">导入恢复备份 / 批量导入解析</button>
+        <input type="file" id="importBackupFile" accept=".json" hidden>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h4>2. 合并导入新提取的题库 JSON（如补齐 241 题）</h4>
+      <p style="font-size:12.5px;">选择新导出的 <code>commercial_bank_*.json</code>，系统会自动按 <code>questionId</code> 去重并追加新题，<strong>100% 保留你已写的全部自定义解析与做题记录</strong>。</p>
+      <div class="modal-row">
+        <button class="btn btn-sm" id="mergeBankBtn">选择新题库 JSON 合并</button>
+        <input type="file" id="mergeBankFile" accept=".json" hidden>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h4>3. 重置选项</h4>
+      <div class="modal-row">
+        <button class="btn btn-sm" id="resetAnswersBtn">仅清空做题记录（保留所有解析和收藏）</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const EMBEDDED_DATA = {"meta": {"courseName": "商业银行业务与经营", "exportedAt": "2026-12-15T19:27:03.216Z", "targetTotal": 241, "loadedTotal": 241}, "questions": [{"seq": 1, "id": "2092896961548582913", "typeId": 1, "typeName": "单选题", "stem": "A study of history shows that one of the first services offered by banks was.（ ）", "options": [{"label": "A", "text": "Equipment Leasing", "isCorrect": false}, {"label": "B", "text": "Currency Exchange", "isCorrect": true}, {"label": "C", "text": "Security Brokerage and Underwriting", "isCorrect": false}, {"label": "D", "text": "Sale of Real Estate", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 2, "id": "2092896961548582914", "typeId": 1, "typeName": "单选题", "stem": "Banks perform the indispensable task of: （ ）", "options": [{"label": "A", "text": "Creating money without making loan.", "isCorrect": false}, {"label": "B", "text": "Absorbing the excess liquidity created by other financial institutions", "isCorrect": false}, {"label": "C", "text": "Intermediating between surplus-spending individuals or institutions and deficit-spending individuals or institutions", "isCorrect": true}, {"label": "D", "text": "Issuing risky deposits", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 3, "id": "2092896961548582915", "typeId": 1, "typeName": "单选题", "stem": "The view that depositors hire banks to analyze the financial condition of prospective borrowers and continually evaluate the condition of outstanding loans is referred to as: （ ）", "options": [{"label": "A", "text": "Delegated monitoring", "isCorrect": true}, {"label": "B", "text": "The concept of financial intermediation", "isCorrect": false}, {"label": "C", "text": "The liquidity function in banking", "isCorrect": false}, {"label": "D", "text": "Market imperfection theory", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 4, "id": "2092896961548582916", "typeId": 1, "typeName": "单选题", "stem": "Which of the following has been an important trend regarding consolidation and geographic expansion in banks? （ ）", "options": [{"label": "A", "text": "Increased bank branching activity", "isCorrect": false}, {"label": "B", "text": "The formation of more holding companies to purchase smaller banks", "isCorrect": false}, {"label": "C", "text": "Mergers among some of the largest banks in the industry", "isCorrect": false}, {"label": "D", "text": "All of the above.", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 5, "id": "2092896961548582917", "typeId": 1, "typeName": "单选题", "stem": "A bank that wires funds for the purchase of a beach house in Hainan province for a customer in Henan province is carrying out the __________ of banks. （ ）", "options": [{"label": "A", "text": "The intermediation role", "isCorrect": false}, {"label": "B", "text": "The payment role", "isCorrect": true}, {"label": "C", "text": "The guarantor role", "isCorrect": false}, {"label": "D", "text": "The policy role", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 6, "id": "2092896961548582918", "typeId": 1, "typeName": "单选题", "stem": "A bank which manages the investment portfolio and pays the bills of an elderly customer who is unable to do it for him or herself is carrying out the __________ of banks. （ ）", "options": [{"label": "A", "text": "The intermediation role", "isCorrect": false}, {"label": "B", "text": "The payment role", "isCorrect": false}, {"label": "C", "text": "The guarantor role", "isCorrect": false}, {"label": "D", "text": "The agency role", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 7, "id": "2092896961548582919", "typeId": 1, "typeName": "单选题", "stem": "Which of the following is a trend that has affected all banks today? （ ）", "options": [{"label": "A", "text": "Increased regulations.", "isCorrect": false}, {"label": "B", "text": "Decreased competition from other financial institutions", "isCorrect": false}, {"label": "C", "text": "Decreased amount of services provided by modern banks", "isCorrect": false}, {"label": "D", "text": "Increasingly interest-sensitive mix of funds", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 8, "id": "2092896961552777217", "typeId": 1, "typeName": "单选题", "stem": "Which of the following types of banks would most likely offer the largest number of financial services? （ ）", "options": [{"label": "A", "text": "A retail bank", "isCorrect": false}, {"label": "B", "text": "A community bank", "isCorrect": false}, {"label": "C", "text": "A commercial bank", "isCorrect": false}, {"label": "D", "text": "A universal bank", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 9, "id": "2092896961552777218", "typeId": 1, "typeName": "单选题", "stem": "Liwei has an account in a bank that does not have a physical branch. Liwei does all of his banking business over the internet. What type of bank does Jonathan have his account at? （ ）", "options": [{"label": "A", "text": "Virtual bank", "isCorrect": true}, {"label": "B", "text": "Mortgage bank", "isCorrect": false}, {"label": "C", "text": "Community bank", "isCorrect": false}, {"label": "D", "text": "Affiliated bank", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 10, "id": "2092896961552777219", "typeId": 1, "typeName": "单选题", "stem": "Starting from March 1, 2022, the People's Bank of China requires commercial banks and other deposit based financial institutions to handle cash deposit and withdrawal services for natural person customers with a single transaction of RMB 50000 or more or a foreign currency equivalent of USD 10000 or more, and shall identify and verify the customer's identity, understand and register the source or purpose of the funds. Which of the following roles is the bank performing? （ ）", "options": [{"label": "A", "text": "The intermediation role", "isCorrect": false}, {"label": "B", "text": "The payment role", "isCorrect": false}, {"label": "C", "text": "The risk management role", "isCorrect": false}, {"label": "D", "text": "The policy role", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 11, "id": "2092896961552777220", "typeId": 1, "typeName": "单选题", "stem": "Which of the following financial institutions is banking depository financial institutions in China? （ ）", "options": [{"label": "A", "text": "Financial leasing companies", "isCorrect": false}, {"label": "B", "text": "Finance companies", "isCorrect": true}, {"label": "C", "text": "Auto-financing companies", "isCorrect": false}, {"label": "D", "text": "Loan companies", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 12, "id": "2092896961552777221", "typeId": 1, "typeName": "单选题", "stem": "Which of the following financial institutions is non-bank financial institutions in China? （ ）", "options": [{"label": "A", "text": "Credit cooperatives", "isCorrect": false}, {"label": "B", "text": "Finance companies", "isCorrect": false}, {"label": "C", "text": "Financial trust and investment corporations", "isCorrect": false}, {"label": "D", "text": "Securities company", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 13, "id": "2092913436120383489", "typeId": 1, "typeName": "单选题", "stem": "Banks generate their largest portion of income from: （ ）", "options": [{"label": "A", "text": "Loans.", "isCorrect": true}, {"label": "B", "text": "Short-term investment.", "isCorrect": false}, {"label": "C", "text": "Demand deposits.", "isCorrect": false}, {"label": "D", "text": "Long-term investments.", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 14, "id": "2092913436120383490", "typeId": 1, "typeName": "单选题", "stem": "An example of a contra-asset account is: （ ）", "options": [{"label": "A", "text": "The loan and lease loss allowance.", "isCorrect": true}, {"label": "B", "text": "Buildings and equipment.", "isCorrect": false}, {"label": "C", "text": "Revenue bonds.", "isCorrect": false}, {"label": "D", "text": "The provision for loan loss.", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 15, "id": "2092913436120383491", "typeId": 1, "typeName": "单选题", "stem": "When a bank serves as a security dealer for certain kinds of securities, the value of these securities is usually recorded in what account on a bank's Report of Condition? （ ）", "options": [{"label": "A", "text": "Investment Securities", "isCorrect": false}, {"label": "B", "text": "Taxable and Tax-Exempt Securities", "isCorrect": false}, {"label": "C", "text": "Trading Account Securities", "isCorrect": true}, {"label": "D", "text": "Secondary Reserves", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 16, "id": "2092913436120383492", "typeId": 1, "typeName": "单选题", "stem": "Banks depend heavily upon borrowed funds supplied by customers with little owners' capital invested. This means that banks make heavy use of: （ ）", "options": [{"label": "A", "text": "Financial leverage", "isCorrect": true}, {"label": "B", "text": "Capital restructuring", "isCorrect": false}, {"label": "C", "text": "Operating Leverage", "isCorrect": false}, {"label": "D", "text": "Margin borrowing", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 17, "id": "2092913436120383493", "typeId": 1, "typeName": "单选题", "stem": "The common banking practice of selling those investment securities that have appreciated in order to reap a capital gain and holding onto those securities whose prices have declined is known as: （ ）", "options": [{"label": "A", "text": "Gains trading", "isCorrect": true}, {"label": "B", "text": "Performance banking", "isCorrect": false}, {"label": "C", "text": "Loss control trading", "isCorrect": false}, {"label": "D", "text": "Selective portfolio management", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 18, "id": "2092913436120383494", "typeId": 1, "typeName": "单选题", "stem": "A bank's temporary lending of excess reserves to other banks is labeled on the balance sheet as: （ ）", "options": [{"label": "A", "text": "Interbank borrowing", "isCorrect": false}, {"label": "B", "text": "Interbank lending", "isCorrect": true}, {"label": "C", "text": "Money Market Deposits", "isCorrect": false}, {"label": "D", "text": "Securities Purchased for Resale", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 19, "id": "2092913436120383495", "typeId": 1, "typeName": "单选题", "stem": "A type of letter of credit which is widely used in international trade is known as: （ ）", "options": [{"label": "A", "text": "Banker's acceptance", "isCorrect": true}, {"label": "B", "text": "Commercial paper", "isCorrect": false}, {"label": "C", "text": "Repurchase agreement", "isCorrect": false}, {"label": "D", "text": "Fed funds purchased", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 20, "id": "2092913436124577794", "typeId": 1, "typeName": "单选题", "stem": "A bank that has total interest income of $67 million and total noninterest income of $14 million. This bank has total interest expenses of $35 million and total noninterest expenses (excluding PLL) of $28 million. Its provision for loan losses is $6 million and its taxes are $5. What is this bank's net interest income? （ ）", "options": [{"label": "A", "text": "$7", "isCorrect": false}, {"label": "B", "text": "-$14", "isCorrect": false}, {"label": "C", "text": "$18", "isCorrect": false}, {"label": "D", "text": "$32", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 21, "id": "2092913436124577795", "typeId": 1, "typeName": "单选题", "stem": "A bank that has total interest income of $67 million and total noninterest income of $14 million. This bank has total interest expenses of $35 million and total noninterest expenses (excluding PLL) of $28 million. Its provision for loan losses is $6 million and its taxes are $5. What is this bank's net income? （ ）", "options": [{"label": "A", "text": "$7", "isCorrect": true}, {"label": "B", "text": "-$14", "isCorrect": false}, {"label": "C", "text": "$18", "isCorrect": false}, {"label": "D", "text": "$32", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 22, "id": "2092913436124577796", "typeId": 1, "typeName": "单选题", "stem": "Fee income arising from fiduciary transactions include all of the following except: （ ）", "options": [{"label": "A", "text": "Checking account maintenance fees", "isCorrect": true}, {"label": "B", "text": "Fees for managing and protecting a customer’s property", "isCorrect": false}, {"label": "C", "text": "Fees for recordkeeping for corporate security", "isCorrect": false}, {"label": "D", "text": "Fees for dispersing interest and dividend payments for a corporation", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 23, "id": "2092913436124577797", "typeId": 1, "typeName": "单选题", "stem": "According to the \"Risk Management Measures for Off-balance Sheet Business of Commercial Banks\" issued in 2022 in China, which of the following businesses does not belong to off-balance sheet business of commercial banks? （ ）", "options": [{"label": "A", "text": "Guarantee commitments", "isCorrect": false}, {"label": "B", "text": "Agency investment and financing services", "isCorrect": false}, {"label": "C", "text": "Intermediary services", "isCorrect": false}, {"label": "D", "text": "Borrowing from the central bank", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 24, "id": "2092913436124577798", "typeId": 1, "typeName": "单选题", "stem": "Which of the following does not belong to the common stock item for commercial banks? （ ）", "options": [{"label": "A", "text": "Common Stock Outstanding", "isCorrect": false}, {"label": "B", "text": "Capital Surplus", "isCorrect": false}, {"label": "C", "text": "Allowance for loan losses", "isCorrect": true}, {"label": "D", "text": "Retained Earnings", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 25, "id": "2092914388358303745", "typeId": 1, "typeName": "单选题", "stem": "The ratio of a bank's interest income from its loans and security investments less interest expenses on debt issued divided by total earning assets measures a bank's: （ ）", "options": [{"label": "A", "text": "Net operating margin", "isCorrect": false}, {"label": "B", "text": "Net return before special transactions", "isCorrect": false}, {"label": "C", "text": "Net interest margin", "isCorrect": true}, {"label": "D", "text": "Return on assets", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 26, "id": "2092914388362498049", "typeId": 1, "typeName": "单选题", "stem": "ROE for a bank is calculated by: （ ）", "options": [{"label": "A", "text": "Dividing net after-tax income by total equity capital.", "isCorrect": true}, {"label": "B", "text": "Dividing total operating revenue less operating expenses by total assets.", "isCorrect": false}, {"label": "C", "text": "Deducting total interest expenses from total interest income and dividing by total equity capital.", "isCorrect": false}, {"label": "D", "text": "Noninterest income less noninterest expenses divided by total earning assets.", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 27, "id": "2092914388362498050", "typeId": 1, "typeName": "单选题", "stem": "The difference between such sources of bank income as service charges on deposits and trust-service fees and such sources of bank expenses as salaries and wages and overhead expenses divided by total assets or total earning assets is called the: （ ）", "options": [{"label": "A", "text": "Net profit margin", "isCorrect": false}, {"label": "B", "text": "Net operating margin", "isCorrect": false}, {"label": "C", "text": "Net noninterest margin", "isCorrect": true}, {"label": "D", "text": "Net return on assets", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 28, "id": "2092914388362498051", "typeId": 1, "typeName": "单选题", "stem": "A bank's ROE equals its ROA times its: （ ）", "options": [{"label": "A", "text": "Net profit margin", "isCorrect": false}, {"label": "B", "text": "Total assets divided by total equity capital", "isCorrect": true}, {"label": "C", "text": "Total operating revenues divided by total assets", "isCorrect": false}, {"label": "D", "text": "Ratio of net after-tax income to total operating revenues", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 29, "id": "2092914388362498052", "typeId": 1, "typeName": "单选题", "stem": "The earnings spread for a bank is equal to: （ ）", "options": [{"label": "A", "text": "Total interest income divided by total earning assets less total interest-expense divided by total interest-bearing bank liabilities.", "isCorrect": true}, {"label": "B", "text": "Total interest income less total interest expenses divided by earning assets.", "isCorrect": false}, {"label": "C", "text": "Total operating revenues less total operating expenses divided by total assets.", "isCorrect": false}, {"label": "D", "text": "Total cash and noncash expenses subtracted from interest and noninterest income divided by total assets.", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 30, "id": "2092914388362498053", "typeId": 1, "typeName": "单选题", "stem": "A bank's stock price will tend to rise if the: （ ）", "options": [{"label": "A", "text": "Value of the stream of future stockholder dividends is expected to increase", "isCorrect": false}, {"label": "B", "text": "The banking organization's perceived level of risk has fallen", "isCorrect": false}, {"label": "C", "text": "Expected dividends increase, while perceived level of risk declines", "isCorrect": false}, {"label": "D", "text": "All of the above.", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 31, "id": "2092914388362498054", "typeId": 1, "typeName": "单选题", "stem": "The ratio that equals total interest income divided by total earning assets less total interest expense divided by total interest-bearing liabilities is known as the: （ ）", "options": [{"label": "A", "text": "Earnings base", "isCorrect": false}, {"label": "B", "text": "Earnings spread", "isCorrect": true}, {"label": "C", "text": "Net income margin", "isCorrect": false}, {"label": "D", "text": "Net return prior to special transactions", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 32, "id": "2092914388362498055", "typeId": 1, "typeName": "单选题", "stem": "The ratio of net loans to total assets is considered to be a measure of what form of risk in banking? （ ）", "options": [{"label": "A", "text": "Credit risk", "isCorrect": false}, {"label": "B", "text": "Liquidity risk", "isCorrect": true}, {"label": "C", "text": "Market risk", "isCorrect": false}, {"label": "D", "text": "Interest-rate risk", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 33, "id": "2092914388362498056", "typeId": 1, "typeName": "单选题", "stem": "A ratio that can be used to measure a bank's credit risk would be: （ ）", "options": [{"label": "A", "text": "Net loans/total assets", "isCorrect": false}, {"label": "B", "text": "Interest sensitive assets/interest sensitive liabilities", "isCorrect": false}, {"label": "C", "text": "Total assets/number of full time employees", "isCorrect": false}, {"label": "D", "text": "Nonperforming loans/total loans", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 34, "id": "2092914388362498057", "typeId": 1, "typeName": "单选题", "stem": "A bank that has a low profit margin most likely: （ ）", "options": [{"label": "A", "text": "Is doing a poor job of controlling expenses", "isCorrect": true}, {"label": "B", "text": "Has a small amount of financial leverage", "isCorrect": false}, {"label": "C", "text": "Has a small amount of liquidity risk", "isCorrect": false}, {"label": "D", "text": "Has assets that are not very productive", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 35, "id": "2092914388362498058", "typeId": 1, "typeName": "单选题", "stem": "A bank that has a high asset utilization (AU) ratio most likely: （ ）", "options": [{"label": "A", "text": "Is doing a poor job of controlling expenses", "isCorrect": false}, {"label": "B", "text": "Has a small amount of financial leverage", "isCorrect": false}, {"label": "C", "text": "Has a small amount of liquidity risk", "isCorrect": false}, {"label": "D", "text": "Is allocating assets to the most productive investments", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 36, "id": "2092914388362498059", "typeId": 1, "typeName": "单选题", "stem": "Which of the following would be the best example of a ratio used to examine the cost of one of the bank's liabilities? （ ）", "options": [{"label": "A", "text": "Demand deposits/ total assets", "isCorrect": false}, {"label": "B", "text": "Interest on time deposits/ total time deposits", "isCorrect": true}, {"label": "C", "text": "Interest on real estate loans/ total real estate loans", "isCorrect": false}, {"label": "D", "text": "Interest sensitive assets/ interest sensitive liabilities", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 37, "id": "2092914388362498060", "typeId": 1, "typeName": "单选题", "stem": "Which of the following would be the best example of a ratio used to examine the bank's interest rate risk? （ ）", "options": [{"label": "A", "text": "Demand deposits/ total assets", "isCorrect": false}, {"label": "B", "text": "Interest on time deposits/ total time deposits", "isCorrect": false}, {"label": "C", "text": "Interest on real estate loans/ total real estate loans", "isCorrect": false}, {"label": "D", "text": "Interest sensitive assets/ interest sensitive liabilities", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 38, "id": "2092914388362498061", "typeId": 1, "typeName": "单选题", "stem": "A bank expects to pay a dividend next year of $3.45 and also expects dividends to grow at a rate of 7% from now on. If the appropriate discount rate is 15%, what should this bank's stock price be in the market? （ ）", "options": [{"label": "A", "text": "$23.00", "isCorrect": false}, {"label": "B", "text": "$43.13", "isCorrect": true}, {"label": "C", "text": "$46.14", "isCorrect": false}, {"label": "D", "text": "$49.29", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 39, "id": "2092914388362498062", "typeId": 1, "typeName": "单选题", "stem": "Using the information listed below for the ABC Bank, what is this bank's ROE? （ ）\nNet income $55 million\nTotal operating revenue $650 million\nTotal assets $4,055 million\nTotal equity capital $350 million", "options": [{"label": "A", "text": "8.46 percent", "isCorrect": false}, {"label": "B", "text": "16.03 percent", "isCorrect": false}, {"label": "C", "text": "15.71 percent", "isCorrect": true}, {"label": "D", "text": "1.36 percent", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 40, "id": "2092914388366692353", "typeId": 1, "typeName": "单选题", "stem": "Using the information listed below for the ABC Bank, what is this bank's ROA? （ ）\nNet income $55 million\nTotal operating revenue $650 million\nTotal assets $4,055 million\nTotal equity capital $350 million", "options": [{"label": "A", "text": "8.46 percent", "isCorrect": false}, {"label": "B", "text": "16.03 percent", "isCorrect": false}, {"label": "C", "text": "15.71 percent", "isCorrect": false}, {"label": "D", "text": "1.36 percent", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 41, "id": "2092914388366692354", "typeId": 1, "typeName": "单选题", "stem": "Using the information listed below for the ABC Bank, what is this bank's net profit margin? （ ）\nNet income $55 million\nTotal operating revenue $650 million\nTotal assets $4,055 million\nTotal equity capital $350 million", "options": [{"label": "A", "text": "8.46 percent", "isCorrect": true}, {"label": "B", "text": "16.03 percent", "isCorrect": false}, {"label": "C", "text": "15.71 percent", "isCorrect": false}, {"label": "D", "text": "1.36 percent", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 42, "id": "2092914388366692355", "typeId": 1, "typeName": "单选题", "stem": "Using the information listed below for the ABC Bank, what is this bank's asset utilization ratio? （ ）\nNet income $55 million\nTotal operating revenue $650 million\nTotal assets $4,055 million\nTotal equity Capital $350 million", "options": [{"label": "A", "text": "8.46 percent", "isCorrect": false}, {"label": "B", "text": "16.03 percent", "isCorrect": true}, {"label": "C", "text": "15.71 percent", "isCorrect": false}, {"label": "D", "text": "1.36 percent", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 43, "id": "2092914388366692356", "typeId": 1, "typeName": "单选题", "stem": "The ABC Bank has a net profit margin of 7.5%, an asset utilization ratio of 18%, an equity multiplier of 20 times. What is this bank's ROE? （ ）", "options": [{"label": "A", "text": "27.00 percent", "isCorrect": true}, {"label": "B", "text": "1.35 percent", "isCorrect": false}, {"label": "C", "text": "7.50 percent", "isCorrect": false}, {"label": "D", "text": "1.50 percent", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 44, "id": "2092914388366692357", "typeId": 1, "typeName": "单选题", "stem": "The ABC Bank has an ROE of 17.5%, an asset utilization ratio of 13% and a net profit margin of 9%. What is this bank's ROA? （ ）", "options": [{"label": "A", "text": "14.96 percent", "isCorrect": false}, {"label": "B", "text": "1.58 percent", "isCorrect": false}, {"label": "C", "text": "1.17 percent", "isCorrect": true}, {"label": "D", "text": "134.62 percent", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 45, "id": "2092914388366692358", "typeId": 1, "typeName": "单选题", "stem": "What is the equity multiplier for a bank where equity is equal to 10 percent of total assets? （ ）", "options": [{"label": "A", "text": "90.0", "isCorrect": false}, {"label": "B", "text": "10.0", "isCorrect": true}, {"label": "C", "text": "1.1", "isCorrect": false}, {"label": "D", "text": "110.0", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 46, "id": "2092914388366692359", "typeId": 1, "typeName": "单选题", "stem": "Operational risk includes which of the following? （ ）", "options": [{"label": "A", "text": "Failure of bank’s computer system", "isCorrect": false}, {"label": "B", "text": "Embezzlement of funds of a bank by a teller of the bank", "isCorrect": false}, {"label": "C", "text": "Closure of a bank for two weeks due to a fire from a lightening strike", "isCorrect": false}, {"label": "D", "text": "All of the above are example of operational risk", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 47, "id": "2092914388366692360", "typeId": 1, "typeName": "单选题", "stem": "Brian Smith, CEO of Carter National Bank, decides that interest rates are going to fall in the future and as a result buys $100 million in 30 year Treasury Bonds for the bank’s security portfolio. Instead, interest rates rise causing the value of these bonds to fall. This would be an example of which of the following types of risk? （ ）", "options": [{"label": "A", "text": "Operational risk", "isCorrect": false}, {"label": "B", "text": "Legal risk", "isCorrect": false}, {"label": "C", "text": "Compliance risk", "isCorrect": false}, {"label": "D", "text": "Strategic risk", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 48, "id": "2092914388366692361", "typeId": 1, "typeName": "单选题", "stem": "Carson County State Bank has a ratio of equity capital to total assets of 2.5%. The FDIC which regulates this bank has determined that this is not enough equity capital and is making the bank issue new stock in the market. In addition, they are not allowing the bank to issue a dividend to their current stockholders. Which type of risk would this be an example of? （ ）", "options": [{"label": "A", "text": "Operational risk", "isCorrect": false}, {"label": "B", "text": "Legal risk", "isCorrect": false}, {"label": "C", "text": "Compliance risk", "isCorrect": true}, {"label": "D", "text": "Strategic risk", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": true, "initWrong": true}, {"seq": 49, "id": "2092914388366692362", "typeId": 1, "typeName": "单选题", "stem": "Forrest Fennell is thinking about investing in Capital City Bank. He is examining certain ratios of the bank including the ratio of nonperforming loans to total loans and leases and the provision for loan losses to total loans and leases. What type of risk is Forrest attempting to measure with these ratios?（ ）", "options": [{"label": "A", "text": "Credit risk", "isCorrect": true}, {"label": "B", "text": "Liquidity risk", "isCorrect": false}, {"label": "C", "text": "Market risk", "isCorrect": false}, {"label": "D", "text": "Interest rate risk", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 50, "id": "2092914388366692363", "typeId": 1, "typeName": "单选题", "stem": "Gerald Wilkens is thinking about investing in Tallahassee State Bank. He is examining certain ratios of the bank including the ratio of cash assets and government securities to total assets and purchased funds to total assets. What type of risk is Gerald attempting to measure with these ratios? （ ）", "options": [{"label": "A", "text": "Credit risk", "isCorrect": false}, {"label": "B", "text": "Liquidity risk", "isCorrect": true}, {"label": "C", "text": "Market risk", "isCorrect": false}, {"label": "D", "text": "Interest rate risk", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 51, "id": "2092914388366692364", "typeId": 1, "typeName": "单选题", "stem": "Amy Farmer is thinking about investing in the Guthrie National Bank. She is examining certain ratios of the bank including the ratio of the book value of the assets to the market value of the assets and the market value of the bonds held by the bank to their recorded value. What type of risk is Amy attempting to measure with these ratios? （ ）", "options": [{"label": "A", "text": "Credit risk", "isCorrect": false}, {"label": "B", "text": "Liquidity risk", "isCorrect": false}, {"label": "C", "text": "Market risk", "isCorrect": true}, {"label": "D", "text": "Interest rate risk", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 52, "id": "2092914625145028609", "typeId": 1, "typeName": "单选题", "stem": "When is interest rate risk for a bank greatest? （ ）", "options": [{"label": "A", "text": "When interest rates are volatile.", "isCorrect": true}, {"label": "B", "text": "When interest rates are stable.", "isCorrect": false}, {"label": "C", "text": "When inflation is high.", "isCorrect": false}, {"label": "D", "text": "When loan defaults are high.", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 53, "id": "2092914625145028610", "typeId": 1, "typeName": "单选题", "stem": "A bank’s IS GAP is defined as: （ ）", "options": [{"label": "A", "text": "The rate-sensitive assets divided by the rate-sensitive liabilities.", "isCorrect": false}, {"label": "B", "text": "The earning assets divided by total liabilities.", "isCorrect": false}, {"label": "C", "text": "The rate-sensitive assets minus the rate-sensitive liabilities.", "isCorrect": true}, {"label": "D", "text": "The rate-sensitive liabilities minus the rate-sensitive assets.", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 54, "id": "2092914625145028611", "typeId": 1, "typeName": "单选题", "stem": "The maturing of the liability management techniques, coupled with more volatile interest rates, gave birth to the __________________ approach which dominates banking today （ ）", "options": [{"label": "A", "text": "Liability management", "isCorrect": false}, {"label": "B", "text": "Asset management", "isCorrect": false}, {"label": "C", "text": "Risk management", "isCorrect": false}, {"label": "D", "text": "Funds management", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 55, "id": "2092914625145028612", "typeId": 1, "typeName": "单选题", "stem": "The principal goal of interest-rate hedging strategy is to hold fixed a bank's: （ ）", "options": [{"label": "A", "text": "Net interest margin", "isCorrect": true}, {"label": "B", "text": "Net income before taxes", "isCorrect": false}, {"label": "C", "text": "Value of loans and securities", "isCorrect": false}, {"label": "D", "text": "Noninterest spread", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 56, "id": "2092914625149222914", "typeId": 1, "typeName": "单选题", "stem": "A bank is asset sensitive if its: （ ）", "options": [{"label": "A", "text": "Loans and securities are affected by changes in interest rates.", "isCorrect": false}, {"label": "B", "text": "Interest-sensitive assets exceed its interest-sensitive liabilities.", "isCorrect": true}, {"label": "C", "text": "Interest-sensitive liabilities exceed its interest-sensitive assets.", "isCorrect": false}, {"label": "D", "text": "Deposits and borrowings are affected by changes in interest rates.", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 57, "id": "2092914625149222915", "typeId": 1, "typeName": "单选题", "stem": "A bank with a negative interest-sensitive GAP: （ ）", "options": [{"label": "A", "text": "Has a greater volume of interest-sensitive liabilities than interest-sensitive assets.", "isCorrect": false}, {"label": "B", "text": "Will generate a higher interest margin if interest rates rise.", "isCorrect": false}, {"label": "C", "text": "Will generate a higher interest margin if interest rates fall.", "isCorrect": false}, {"label": "D", "text": "A and", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 58, "id": "2092914625149222916", "typeId": 1, "typeName": "单选题", "stem": "The net interest margin of a bank is influenced by: （ ）", "options": [{"label": "A", "text": "Changes in the level of interest rates.", "isCorrect": false}, {"label": "B", "text": "Changes in the volume of interest-bearing assets and interest-bearing liabilities.", "isCorrect": false}, {"label": "C", "text": "Changes in the mix of assets and liabilities in the bank's portfolio.", "isCorrect": false}, {"label": "D", "text": "All of the above.", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 59, "id": "2092914625149222917", "typeId": 1, "typeName": "单选题", "stem": "The discount rate that equalizes the current market value of a loan or security with the expected stream of future income payments from that loan or security is known as the: （ ）", "options": [{"label": "A", "text": "Bank discount rate", "isCorrect": false}, {"label": "B", "text": "Yield to maturity", "isCorrect": true}, {"label": "C", "text": "Annual percentage rate (APR)", "isCorrect": false}, {"label": "D", "text": "Add-on interest rate", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 60, "id": "2092914625149222918", "typeId": 1, "typeName": "单选题", "stem": "A bank whose interest-sensitive assets total $350 million and its interest-sensitive liabilities amount to $175 million has: （ ）", "options": [{"label": "A", "text": "An asset-sensitive gap of 525 million", "isCorrect": false}, {"label": "B", "text": "A liability-sensitive gap of $175 million", "isCorrect": false}, {"label": "C", "text": "An asset-sensitive gap of $175 million", "isCorrect": true}, {"label": "D", "text": "A liability-sensitive gap of $350 million", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 61, "id": "2092914625149222919", "typeId": 1, "typeName": "单选题", "stem": "A bank has a 1-year $1,000,000 loan outstanding, payable in four equal quarterly installments. What dollar amount of the loan would be considered rate sensitive in the 0 – 90 day bucket? （ ）", "options": [{"label": "A", "text": "$250,000", "isCorrect": true}, {"label": "B", "text": "$500,000", "isCorrect": false}, {"label": "C", "text": "$750,000", "isCorrect": false}, {"label": "D", "text": "$1,000,000", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 62, "id": "2092914625149222920", "typeId": 1, "typeName": "单选题", "stem": "A bond has a face value of $1000 and five years to maturity. This bond has a coupon rate of 13 percent and is selling in the market today for $902. Coupon payments are made annually on this bond. What is the yield to maturity (YTM) for this bond? （ ）", "options": [{"label": "A", "text": "13%", "isCorrect": false}, {"label": "B", "text": "12.75%", "isCorrect": false}, {"label": "C", "text": "16%", "isCorrect": true}, {"label": "D", "text": "11.45%", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 63, "id": "2092914625149222921", "typeId": 1, "typeName": "单选题", "stem": "A treasury bill currently sells for $9,845, has a face value of $10,000 and has 46 days to maturity. What is the bank discount rate on this security? （ ）", "options": [{"label": "A", "text": "12.49%", "isCorrect": false}, {"label": "B", "text": "12.13%", "isCorrect": true}, {"label": "C", "text": "12.30%", "isCorrect": false}, {"label": "D", "text": "2%", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 64, "id": "2092914625149222922", "typeId": 1, "typeName": "单选题", "stem": "Which of the following is part of funds management? （ ）", "options": [{"label": "A", "text": "The goal of funds management is simply to gain control over the bank's funds sources.", "isCorrect": false}, {"label": "B", "text": "Since the amount of deposits a bank holds is determined largely by its customers, the focus of the bank should be on managing the assets of the bank.", "isCorrect": false}, {"label": "C", "text": "Management of the bank's assets must be coordinated with management of the bank's liabilities.", "isCorrect": true}, {"label": "D", "text": "The spread between interest revenues and interest expenses is unimportant.", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 65, "id": "2092914625149222923", "typeId": 1, "typeName": "单选题", "stem": "A bank has an average asset duration of 4.7 years and an average liability duration of 3.3 years. This bank has $750 million in total assets and $500 million in total liabilities. This bank has: （ ）", "options": [{"label": "A", "text": "A positive duration gap of 8.0 years.", "isCorrect": false}, {"label": "B", "text": "A negative duration gap of 3.5 years.", "isCorrect": false}, {"label": "C", "text": "A positive duration gap of 1.4 years.", "isCorrect": false}, {"label": "D", "text": "A positive duration gap of 2.5 years.", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 66, "id": "2092914625153417218", "typeId": 1, "typeName": "单选题", "stem": "The duration of a bond is the weighted average maturity of the future cash flows expected to be received on a bond. Which of the following is a true statement concerning duration? （ ）", "options": [{"label": "A", "text": "The longer the time to maturity, the greater the duration", "isCorrect": true}, {"label": "B", "text": "The higher the coupon rate, the higher the duration", "isCorrect": false}, {"label": "C", "text": "The shorter the duration, the greater the price volatility", "isCorrect": false}, {"label": "D", "text": "All of the above are true", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 67, "id": "2092914625153417219", "typeId": 1, "typeName": "单选题", "stem": "A bond has a duration of 7.5 years. Its current market price is $1125. Interest rates in the market are 7% today. It has been forecasted that interest rates will rise to 9% over the next couple of weeks. How will this bank's price change in percentage terms? （ ）", "options": [{"label": "A", "text": "This bond's price will rise by 2 percent.", "isCorrect": false}, {"label": "B", "text": "This bond's price will fall by 2 percent.", "isCorrect": false}, {"label": "C", "text": "This bond's price will fall by 14 .02 percent", "isCorrect": true}, {"label": "D", "text": "This bond's price will rise by 14.02 percent", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 68, "id": "2092914625153417220", "typeId": 1, "typeName": "单选题", "stem": "Which of the following statements is true concerning a bank's duration gap? （ ）", "options": [{"label": "A", "text": "If a bank has a positive duration gap and interest rates rise, the bank's net worth will decline", "isCorrect": false}, {"label": "B", "text": "If a bank has a zero duration gap and interest rates rise, the bank's net worth will not change", "isCorrect": false}, {"label": "C", "text": "If a bank has a negative duration gap and interest rates rise, the bank's net worth will increase", "isCorrect": false}, {"label": "D", "text": "All of the above are true statements", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 69, "id": "2092914625153417221", "typeId": 1, "typeName": "单选题", "stem": "The ABC Bank has $2000 in total assets (all of which are earning assets), $500 of which will be repriced in the next 90 days. This bank also has $1600 in total liabilities, $1000 of which will be repriced in 90 days. The bank currently earns 9% on its assets and pays 4% on its liabilities. If interest rates on both assets and liabilities fall by 2% in the next 90 days, what would be this bank’s net interest margin? （ ）", "options": [{"label": "A", "text": "3.8%", "isCorrect": false}, {"label": "B", "text": "5.4%", "isCorrect": false}, {"label": "C", "text": "5.8%", "isCorrect": false}, {"label": "D", "text": "6.3%", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 70, "id": "2092914625153417222", "typeId": 1, "typeName": "单选题", "stem": "Maryellen Epplin notices that a particular T-Bill has a banker’s discount rate of 9% in the Wall Street Journal. She knows that this T-Bill has 20 days to maturity and has a face value of $10,000. What price is this T-Bill selling for in the market? （ ）", "options": [{"label": "A", "text": "$9100", "isCorrect": false}, {"label": "B", "text": "$10,000", "isCorrect": false}, {"label": "C", "text": "$9950", "isCorrect": true}, {"label": "D", "text": "$1900", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 71, "id": "2092914625153417223", "typeId": 1, "typeName": "单选题", "stem": "The interest rate on one year Treasury Bills is 5%. The interest rate on five year Treasury Notes is 7.5%. The interest rate on ten year Treasury Bonds is 10%. What is true about the yield curve? （ ）", "options": [{"label": "A", "text": "It is upward sloping", "isCorrect": true}, {"label": "B", "text": "It is downward sloping", "isCorrect": false}, {"label": "C", "text": "It is a horizontal line", "isCorrect": false}, {"label": "D", "text": "Cannot be determined from the information given", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 72, "id": "2092915335253278722", "typeId": 1, "typeName": "单选题", "stem": "A financial institution that has ready access to immediately spendable funds at reasonable cost at precisely the time those funds are needed is: （ ）", "options": [{"label": "A", "text": "Risk free", "isCorrect": false}, {"label": "B", "text": "Liquid", "isCorrect": true}, {"label": "C", "text": "Efficient", "isCorrect": false}, {"label": "D", "text": "Profitable", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 73, "id": "2092915335253278723", "typeId": 1, "typeName": "单选题", "stem": "Which of the following is not a reason that banks to hold liquid assets? （ ）", "options": [{"label": "A", "text": "To meet customer's needs for currency.", "isCorrect": false}, {"label": "B", "text": "To meet capital requirements.", "isCorrect": true}, {"label": "C", "text": "To meet required reserves.", "isCorrect": false}, {"label": "D", "text": "To assist in the check clearing process.", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 74, "id": "2092915335253278724", "typeId": 1, "typeName": "单选题", "stem": "The two most pressing demands for liquidity from a bank come from, first, customers withdrawing their deposits and, second, from: （ ）", "options": [{"label": "A", "text": "Credit requests from those customers the bank wishes to keep", "isCorrect": true}, {"label": "B", "text": "Checks being cashed at local stores and directly from the bank", "isCorrect": false}, {"label": "C", "text": "Demands for wired funds from correspondent banks.", "isCorrect": false}, {"label": "D", "text": "Legal reserve requirements set by the Federal Reserve Board.", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 75, "id": "2092915335253278725", "typeId": 1, "typeName": "单选题", "stem": "A bank expects in the week about to begin $30 million in incoming deposits, $20 million in deposit withdrawals, $15 million in revenues from the sale of nondeposit services, $25 million in customer loan repayments, $5 million in sales of bank assets, $45 million in money market borrowings, $60 million in acceptable loan requests, $10 million in repayments of bank borrowings, $5 million in cash outflows to cover other operating expenses, and $10 million in dividend payments to its stockholders. This bank's net liquidity position for the week is: （ ）", "options": [{"label": "A", "text": "$30 million", "isCorrect": false}, {"label": "B", "text": "$20 million", "isCorrect": false}, {"label": "C", "text": "$10 million", "isCorrect": false}, {"label": "D", "text": "$15 million", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 76, "id": "2092915335257473025", "typeId": 1, "typeName": "单选题", "stem": "There is a trade-off problem between liquidity and: （ ）", "options": [{"label": "A", "text": "Risk exposure", "isCorrect": false}, {"label": "B", "text": "Safety.", "isCorrect": false}, {"label": "C", "text": "Profitability", "isCorrect": true}, {"label": "D", "text": "Efficiency", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 77, "id": "2092915335257473026", "typeId": 1, "typeName": "单选题", "stem": "Financial institutions face significant liquidity problems because of: （ ）", "options": [{"label": "A", "text": "Imbalances between the maturities of their assets and their principal liabilities.", "isCorrect": false}, {"label": "B", "text": "Their high proportion of liabilities subject to immediate withdrawal.", "isCorrect": false}, {"label": "C", "text": "Their sensitivity to changes in interest rates.", "isCorrect": false}, {"label": "D", "text": "All of the above.", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 78, "id": "2092915335257473027", "typeId": 1, "typeName": "单选题", "stem": "Which of the following is not a source of liquidity for financial institutions? （ ）", "options": [{"label": "A", "text": "Deposits", "isCorrect": false}, {"label": "B", "text": "Money market borrowings", "isCorrect": false}, {"label": "C", "text": "Sales of marketable securities", "isCorrect": false}, {"label": "D", "text": "Dividend payments to stockholders", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 79, "id": "2092915335257473028", "typeId": 1, "typeName": "单选题", "stem": "Which of the following liquidity strategies is the most effective for banks today? （ ）", "options": [{"label": "A", "text": "Asset Management", "isCorrect": false}, {"label": "B", "text": "Liability Management", "isCorrect": false}, {"label": "C", "text": "Balanced Liquidity Management", "isCorrect": true}, {"label": "D", "text": "All of the above", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 80, "id": "2092915335257473029", "typeId": 1, "typeName": "单选题", "stem": "When a bank's sources of liquidity exceed it uses of liquidity, the bank will have a _______________ liquidity position. （ ）", "options": [{"label": "A", "text": "Positive", "isCorrect": true}, {"label": "B", "text": "Negative", "isCorrect": false}, {"label": "C", "text": "Cyclical", "isCorrect": false}, {"label": "D", "text": "Seasonal", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 81, "id": "2092915335257473030", "typeId": 1, "typeName": "单选题", "stem": "\"Core deposits\", \"hot money\", and \"vulnerable money\" are categories of funds under which of the following methods of estimating a bank's liquidity needs? （ ）", "options": [{"label": "A", "text": "Sources and Uses of Funds Approach", "isCorrect": false}, {"label": "B", "text": "Structure of Funds Approach", "isCorrect": true}, {"label": "C", "text": "Liquidity Indicator Approach", "isCorrect": false}, {"label": "D", "text": "None of the above", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 82, "id": "2092915335257473031", "typeId": 1, "typeName": "单选题", "stem": "The risk that liquid funds will not be available in the volume needed by a bank is often called: （ ）", "options": [{"label": "A", "text": "Market risk", "isCorrect": false}, {"label": "B", "text": "Price risk", "isCorrect": false}, {"label": "C", "text": "Liquidity risk", "isCorrect": true}, {"label": "D", "text": "Interest-rate risk", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 83, "id": "2092915335257473032", "typeId": 1, "typeName": "单选题", "stem": "When some of a bank's expected demand for liquidity are stored in its assets, while other unexpected cash needs are met from near-term borrowings this approach to liquidity management is described by which of the terms listed below? （ ）", "options": [{"label": "A", "text": "Asset conversion", "isCorrect": false}, {"label": "B", "text": "Borrowed liquidity management", "isCorrect": false}, {"label": "C", "text": "Balanced liquidity management", "isCorrect": true}, {"label": "D", "text": "None of the above", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 84, "id": "2092915335257473033", "typeId": 1, "typeName": "单选题", "stem": "A bank currently has $150 million in \"hot money\" deposits against which they want to hold an 80 percent reserve. This bank has $90 million in vulnerable deposits against which they want to hold a 30 percent reserve and this bank has $45 million in stable deposits against which they want to hold a 5 percent reserve. The legal reserves for this bank are 5 percent of all deposits. What is this bank's liability liquidity reserve? （ ）", "options": [{"label": "A", "text": "$149.25 million", "isCorrect": false}, {"label": "B", "text": "$285 million", "isCorrect": false}, {"label": "C", "text": "$141.7875 million", "isCorrect": true}, {"label": "D", "text": "$216.60 million", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": true, "initWrong": true}, {"seq": 85, "id": "2092915335257473034", "typeId": 1, "typeName": "单选题", "stem": "A bank money manager estimates that the bank will experience a liquidity deficit of $400 million with a probability of 10 percent, a liquidity deficit of $900 million with a probability of 20 percent, a liquidity surplus of $600 million with a probability of 30 percent and a liquidity surplus of $1200 with a probability of 40 percent over the next month. What is this bank's expected liquidity deficit or surplus over this next month? （ ）", "options": [{"label": "A", "text": "$880 liquidity surplus", "isCorrect": false}, {"label": "B", "text": "$440 liquidity deficit", "isCorrect": false}, {"label": "C", "text": "$440 liquidity surplus", "isCorrect": true}, {"label": "D", "text": "$880 liquidity deficit", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 86, "id": "2092915335257473035", "typeId": 1, "typeName": "单选题", "stem": "A bank expects in the week to come $55 million in incoming deposits, $75 million in acceptable loan requests, $35 million in money market borrowings, $10 million in deposit withdrawals and $30 million in loan repayments. This bank is expecting a: （ ）", "options": [{"label": "A", "text": "Liquidity deficit", "isCorrect": false}, {"label": "B", "text": "Liquidity surplus", "isCorrect": true}, {"label": "C", "text": "Balanced liquidity position", "isCorrect": false}, {"label": "D", "text": "None of the above", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 87, "id": "2092915335261667330", "typeId": 1, "typeName": "单选题", "stem": "A financial institution has estimated that its growth rate in deposits over the last ten years has averaged 6 percent per year. This is the _________________________ of estimating future deposits. （ ）", "options": [{"label": "A", "text": "Trend component", "isCorrect": true}, {"label": "B", "text": "Seasonal component", "isCorrect": false}, {"label": "C", "text": "Cyclical component", "isCorrect": false}, {"label": "D", "text": "Stationary component", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 88, "id": "2092915335261667331", "typeId": 1, "typeName": "单选题", "stem": "A financial institution has estimated that over the last ten years the deposit withdrawals during Christmas time is about 25% higher than during any other time of the year. This is the _________________________ of estimating future deposits. （ ）", "options": [{"label": "A", "text": "Trend component", "isCorrect": false}, {"label": "B", "text": "Seasonal component", "isCorrect": true}, {"label": "C", "text": "Cyclical component", "isCorrect": false}, {"label": "D", "text": "Stationary component", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 89, "id": "2092915335261667332", "typeId": 1, "typeName": "单选题", "stem": "A manager that uses ratios such as cash and due from banks to total assets and government securities to total assets to measure their liquidity position is using: （ ）", "options": [{"label": "A", "text": "The sources and uses of funds approach", "isCorrect": false}, {"label": "B", "text": "The structured funds approach", "isCorrect": false}, {"label": "C", "text": "The liquidity indicator approach", "isCorrect": true}, {"label": "D", "text": "Signals from the market place", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 90, "id": "2092915335261667333", "typeId": 1, "typeName": "单选题", "stem": "A manager that examines the stock price behavior of the bank and the risk premium on the bank CD's to measure their liquidity position is using: （ ）", "options": [{"label": "A", "text": "The sources and uses of funds approach", "isCorrect": false}, {"label": "B", "text": "The structured funds approach", "isCorrect": false}, {"label": "C", "text": "The liquidity indicator approach", "isCorrect": false}, {"label": "D", "text": "Signals from the marketplace", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 91, "id": "2092915335261667334", "typeId": 1, "typeName": "单选题", "stem": "A bank or financial service institution can generally meet reserve requirements using all of the following except: （ ）", "options": [{"label": "A", "text": "Selling liquid investments", "isCorrect": false}, {"label": "B", "text": "Drawing on any excess correspondent balances", "isCorrect": false}, {"label": "C", "text": "Borrowing in the repo market", "isCorrect": false}, {"label": "D", "text": "Selling new shares", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 92, "id": "2092915663457878017", "typeId": 1, "typeName": "单选题", "stem": "Deposit accounts whose principal function is to make payments for purchases of goods and services are called: （ ）", "options": [{"label": "A", "text": "Drafts", "isCorrect": false}, {"label": "B", "text": "Second-party payments accounts", "isCorrect": false}, {"label": "C", "text": "Thrift deposits", "isCorrect": false}, {"label": "D", "text": "Transaction accounts", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 93, "id": "2092915663457878018", "typeId": 1, "typeName": "单选题", "stem": "Interest payments on regular checking accounts were prohibited in the United States under terms of the: （ ）", "options": [{"label": "A", "text": "Glass-Steagall Act", "isCorrect": true}, {"label": "B", "text": "McFadden-Pepper Act", "isCorrect": false}, {"label": "C", "text": "National Bank Act", "isCorrect": false}, {"label": "D", "text": "Garn-St. Germain Depository Institutions Act", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 94, "id": "2092915663457878019", "typeId": 1, "typeName": "单选题", "stem": "The stable and predictable base of deposited funds that are not highly sensitive to movements in market interest rates but tend to remain with the bank are called: （ ）", "options": [{"label": "A", "text": "Time deposits", "isCorrect": false}, {"label": "B", "text": "Core deposits", "isCorrect": true}, {"label": "C", "text": "Consumer CDs", "isCorrect": false}, {"label": "D", "text": "Nontransaction deposits", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 95, "id": "2092915663457878020", "typeId": 1, "typeName": "单选题", "stem": "The most profitable deposit for a bank is a: （ ）", "options": [{"label": "A", "text": "Time deposit", "isCorrect": false}, {"label": "B", "text": "Commercial checking account", "isCorrect": true}, {"label": "C", "text": "Personal checking account", "isCorrect": false}, {"label": "D", "text": "Passbook savings deposit", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 96, "id": "2092915663457878021", "typeId": 1, "typeName": "单选题", "stem": "The formula Operating Expense per unit of deposit service + Estimated overhead expense + Planned profit from each deposit service unit sold reflects what deposit pricing method listed below? （ ）", "options": [{"label": "A", "text": "Marginal cost pricing", "isCorrect": false}, {"label": "B", "text": "Cost plus profit margin pricing", "isCorrect": true}, {"label": "C", "text": "Conditional pricing", "isCorrect": false}, {"label": "D", "text": "Relationship pricing", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 97, "id": "2092915663457878022", "typeId": 1, "typeName": "单选题", "stem": "Using deposit fee schedules that vary deposit prices according to the number of transactions, the average balance in the deposit account, and the maturity of the deposit represents what deposit pricing method listed below? （ ）", "options": [{"label": "A", "text": "Marginal cost pricing", "isCorrect": false}, {"label": "B", "text": "Cost plus profit margin pricing", "isCorrect": false}, {"label": "C", "text": "Conditional pricing", "isCorrect": true}, {"label": "D", "text": "Relationship pricing", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 98, "id": "2092915663457878023", "typeId": 1, "typeName": "单选题", "stem": "According to recent studies cited in this book, in selecting a bank to hold their checking accounts household customers rank first which of the following factors? （ ）", "options": [{"label": "A", "text": "Safety", "isCorrect": false}, {"label": "B", "text": "High deposit interest rates", "isCorrect": false}, {"label": "C", "text": "Convenient location", "isCorrect": true}, {"label": "D", "text": "Low fees and low minimum balance.", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 99, "id": "2092915663462072322", "typeId": 1, "typeName": "单选题", "stem": "According to recent studies cited in this chapter, in choosing a bank to supply their deposits and other services business firms rank first which of the following factors? （ ）", "options": [{"label": "A", "text": "Quality of financial advice given", "isCorrect": false}, {"label": "B", "text": "Financial health of lending institution", "isCorrect": true}, {"label": "C", "text": "Whether loans are competitively priced", "isCorrect": false}, {"label": "D", "text": "Whether cash management and operations services are provided.", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 100, "id": "2092915663462072323", "typeId": 1, "typeName": "单选题", "stem": "A financial institution that charges customers based on the number of services they use and gives lower deposit fees or waives some fees for a customer that purchases two or more services is practicing: （ ）", "options": [{"label": "A", "text": "Marginal cost pricing", "isCorrect": false}, {"label": "B", "text": "Conditional pricing", "isCorrect": false}, {"label": "C", "text": "Relationship pricing", "isCorrect": true}, {"label": "D", "text": "Upscale target pricing", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 101, "id": "2092915663462072324", "typeId": 1, "typeName": "单选题", "stem": "A bank determines from an analysis on its deposits that account processing and other operating expenses cost the bank $3.95 per month. It has also determined that its non operating expenses on its deposits are $1.35 per month. The bank wants to have a profit margin which is 10 percent of monthly costs. What monthly fee should this bank charge on its deposit accounts? （ ）", "options": [{"label": "A", "text": "$5.30 per month", "isCorrect": false}, {"label": "B", "text": "$3.95 per month", "isCorrect": false}, {"label": "C", "text": "$5.83 per month", "isCorrect": true}, {"label": "D", "text": "$5.70 per month", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 102, "id": "2092915663462072325", "typeId": 1, "typeName": "单选题", "stem": "If you deposit $1,000 into a certificate of deposit that quotes you a 5.5% APY, how much will you have at the end of 1 year? （ ）", "options": [{"label": "A", "text": "$1,050.00", "isCorrect": false}, {"label": "B", "text": "$1,055.00", "isCorrect": true}, {"label": "C", "text": "$1,550.00", "isCorrect": false}, {"label": "D", "text": "$1,005.50", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 103, "id": "2092915663462072326", "typeId": 1, "typeName": "单选题", "stem": "Conditional deposit pricing may involve all of the following factors except: （ ）", "options": [{"label": "A", "text": "The level of interest rates", "isCorrect": true}, {"label": "B", "text": "The number of transactions passing through the account", "isCorrect": false}, {"label": "C", "text": "The average balance in the account", "isCorrect": false}, {"label": "D", "text": "The maturity of the account", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 104, "id": "2092915663462072327", "typeId": 1, "typeName": "单选题", "stem": "A time deposit that has a denominations greater than RMB200,000 and are generally for wealthy individuals is known as a: （ ）", "options": [{"label": "A", "text": "Negotiable CD", "isCorrect": true}, {"label": "B", "text": "Bump-up CD", "isCorrect": false}, {"label": "C", "text": "Step-up CD", "isCorrect": false}, {"label": "D", "text": "Liquid CD", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 105, "id": "2092915663462072328", "typeId": 1, "typeName": "单选题", "stem": "The deposit pricing method that charges a fixed charge per check or per period or both is called: （ ）", "options": [{"label": "A", "text": "Free pricing", "isCorrect": false}, {"label": "B", "text": "Conditionally free pricing", "isCorrect": false}, {"label": "C", "text": "Flat-rate pricing", "isCorrect": true}, {"label": "D", "text": "Marginal cost pricing", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 106, "id": "2092915663462072329", "typeId": 1, "typeName": "单选题", "stem": "The deposit pricing method that focuses on the added cost of bringing in new funds is called: （ ）", "options": [{"label": "A", "text": "Free pricing", "isCorrect": false}, {"label": "B", "text": "Conditionally free pricing", "isCorrect": false}, {"label": "C", "text": "Flat-rate pricing", "isCorrect": false}, {"label": "D", "text": "Marginal cost pricing", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 107, "id": "2092915663462072330", "typeId": 1, "typeName": "单选题", "stem": "A customer has a savings deposit for 60 days. During that time they earn $11 and have an average daily balance of $1500. What is the annual percentage yield on this savings account? （ ）", "options": [{"label": "A", "text": "0.73%", "isCorrect": false}, {"label": "B", "text": "4.3%", "isCorrect": false}, {"label": "C", "text": "4.5%", "isCorrect": true}, {"label": "D", "text": "4.7%", "isCorrect": false}], "answer": "C", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 108, "id": "2092915663462072331", "typeId": 1, "typeName": "单选题", "stem": "A bank has $100 in checking deposits. Interest and noninterest costs on these accounts are 8%. This bank has $600 in savings and time deposits with interest and noninterest costs of 12%. This bank has $100 in equity capital with a cost of 26%. This bank has estimated that reserve requirements, deposit insurance fees and uncollected balances reduce the amount of money available on checking deposits by 20% and on savings and time deposits by 5%. What is the bank’s before-tax cost of funds? （ ）", "options": [{"label": "A", "text": "13.97%", "isCorrect": true}, {"label": "B", "text": "13.25%", "isCorrect": false}, {"label": "C", "text": "15.33%", "isCorrect": false}, {"label": "D", "text": "19.17%", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 109, "id": "2092915663462072332", "typeId": 1, "typeName": "单选题", "stem": "Business (commercial) transaction accounts are generally more profitable than personal checking accounts, according to the textbook. Which of the following explain the reasons for this statement: （ ）", "options": [{"label": "A", "text": "The average size of the business transaction is smaller than the personal transaction", "isCorrect": false}, {"label": "B", "text": "Lower interest expenses are associated with commercial deposit transaction", "isCorrect": false}, {"label": "C", "text": "The bank receives more investable funds in the commercial deposits transaction", "isCorrect": false}, {"label": "D", "text": "B and C", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 110, "id": "2092915829543616513", "typeId": 1, "typeName": "单选题", "stem": "The role of capital for the bank is to: （ ）", "options": [{"label": "A", "text": "Provide a cushion against failure risk.", "isCorrect": false}, {"label": "B", "text": "Provide funds needed to organize, open, and operate a bank.", "isCorrect": false}, {"label": "C", "text": "Promote public confidence", "isCorrect": false}, {"label": "D", "text": "All of the above.", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 111, "id": "2092915829543616514", "typeId": 1, "typeName": "单选题", "stem": "The defenses banks have against risk include: （ ）", "options": [{"label": "A", "text": "Quality management", "isCorrect": false}, {"label": "B", "text": "diversification", "isCorrect": false}, {"label": "C", "text": "Deposit insurance", "isCorrect": false}, {"label": "D", "text": "All of the above.", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 112, "id": "2092915829543616515", "typeId": 1, "typeName": "单选题", "stem": "The fundamental purposes of regulating bank capital include which of the following? （ ）", "options": [{"label": "A", "text": "To limit the risk of bank failures.", "isCorrect": false}, {"label": "B", "text": "To preserve public confidence in banks.", "isCorrect": false}, {"label": "C", "text": "To limit losses to government arising from insurance claims.", "isCorrect": false}, {"label": "D", "text": "All of the above.", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 113, "id": "2092915829547810818", "typeId": 1, "typeName": "单选题", "stem": "The Internal Capital Growth Rate for a bank is a function of which of the following factors? （ ）", "options": [{"label": "A", "text": "ROA", "isCorrect": false}, {"label": "B", "text": "ROE", "isCorrect": false}, {"label": "C", "text": "Earnings retention ratio.", "isCorrect": false}, {"label": "D", "text": "B and C", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 114, "id": "2092915829547810819", "typeId": 1, "typeName": "单选题", "stem": "Second National Bank is forecasting a return on equity of 15 percent for this year. The board of directors wants to maintain its current policy of paying the bank's stockholders 40 percent of any net earnings the bank will earn. How fast can the bank's assets grow this year without jeopardizing its ratio of capital to assets? （ ）", "options": [{"label": "A", "text": "15 percent.", "isCorrect": false}, {"label": "B", "text": "9 percent.", "isCorrect": true}, {"label": "C", "text": "8 percent.", "isCorrect": false}, {"label": "D", "text": "6 percent.", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 115, "id": "2092915829547810820", "typeId": 1, "typeName": "单选题", "stem": "Possible breakdowns in quality control, inefficiencies in producing and delivering financial services, weather damage, aging or faulty computer systems and simple errors in judgment by bank management illustrate what form of risk faced by banks? （ ）", "options": [{"label": "A", "text": "Credit risk", "isCorrect": false}, {"label": "B", "text": "Liquidity risk", "isCorrect": false}, {"label": "C", "text": "Interest-rate risk", "isCorrect": false}, {"label": "D", "text": "Operational risk", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 116, "id": "2092915829547810821", "typeId": 1, "typeName": "单选题", "stem": "A bank has $100 million in assets in the 0 percent risk weight category, $200 million in assets in the 20 percent risk weight category, $500 million in assets in the 50 percent risk weight category and $750 million in assets in the 100 percent risk weight category. This bank has $57 million in core (Tier 1) capital. What is this bank's ratio of Tier 1 capital to risk-weighted assets? （ ）", "options": [{"label": "A", "text": "3.68 percent", "isCorrect": false}, {"label": "B", "text": "7.6 percent", "isCorrect": false}, {"label": "C", "text": "18.25 percent", "isCorrect": false}, {"label": "D", "text": "5.48 percent", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 117, "id": "2092915829547810822", "typeId": 1, "typeName": "单选题", "stem": "A bank has a profit margin of 5 percent, an asset utilization ratio of 11 percent, an equity multiplier of 12 and a retention ratio of 60 percent. What is this bank's ICGR? （ ）", "options": [{"label": "A", "text": "6.6 percent", "isCorrect": false}, {"label": "B", "text": "3.96 percent", "isCorrect": true}, {"label": "C", "text": "7.2 percent", "isCorrect": false}, {"label": "D", "text": "3.3 percent", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 118, "id": "2092915829547810823", "typeId": 1, "typeName": "单选题", "stem": "Which of the following would be an example of Tier 2 capital? （ ）", "options": [{"label": "A", "text": "Subordinated debt capital instruments with an original maturity of at least 5 years", "isCorrect": true}, {"label": "B", "text": "Undivided profits", "isCorrect": false}, {"label": "C", "text": "Minority interest in the equity accounts of consolidated subsidiaries", "isCorrect": false}, {"label": "D", "text": "Qualifying noncumulative preferred stock", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 119, "id": "2092915829547810824", "typeId": 1, "typeName": "单选题", "stem": "Which of the following is in the 100 percent risk-weight category? （ ）", "options": [{"label": "A", "text": "Cash", "isCorrect": false}, {"label": "B", "text": "General obligation municipal bonds", "isCorrect": false}, {"label": "C", "text": "Residential mortgage loans", "isCorrect": false}, {"label": "D", "text": "Credit card loans", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 120, "id": "2092916461990133762", "typeId": 1, "typeName": "单选题", "stem": "The lender's secondary source of repayment in case of default is:（ ）", "options": [{"label": "A", "text": "Capacity.", "isCorrect": false}, {"label": "B", "text": "Collateral.", "isCorrect": true}, {"label": "C", "text": "Character.", "isCorrect": false}, {"label": "D", "text": "Capital.", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 121, "id": "2092916461994328065", "typeId": 1, "typeName": "单选题", "stem": "Sean Carter has an excellent credit rating. Which of the 6 C’s of lending would this piece of information belong to? （ ）", "options": [{"label": "A", "text": "Character", "isCorrect": true}, {"label": "B", "text": "Capacity", "isCorrect": false}, {"label": "C", "text": "Collateral", "isCorrect": false}, {"label": "D", "text": "Conditions", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 122, "id": "2092916461994328066", "typeId": 1, "typeName": "单选题", "stem": "Banks that emphasize lending to commercial customers are labeled:（ ）", "options": [{"label": "A", "text": "Wholesale banks", "isCorrect": true}, {"label": "B", "text": "Retail banks", "isCorrect": false}, {"label": "C", "text": "Personal banks", "isCorrect": false}, {"label": "D", "text": "Regional banks", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 123, "id": "2092916461994328067", "typeId": 1, "typeName": "单选题", "stem": "The ABC Bank asks a prospective customer for her driver’s license. Which of the 6 C’s of lending would this piece of information belong to? （ ）", "options": [{"label": "A", "text": "Character", "isCorrect": false}, {"label": "B", "text": "Capacity", "isCorrect": true}, {"label": "C", "text": "Collateral", "isCorrect": false}, {"label": "D", "text": "Conditions", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 124, "id": "2092916461994328068", "typeId": 1, "typeName": "单选题", "stem": "Loans to finance family homes fall under which loan category? （ ）", "options": [{"label": "A", "text": "Commercial and industrial loans", "isCorrect": false}, {"label": "B", "text": "Real estate loans", "isCorrect": true}, {"label": "C", "text": "Loans to individuals", "isCorrect": false}, {"label": "D", "text": "Single-payment loans", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 125, "id": "2092916461994328069", "typeId": 1, "typeName": "单选题", "stem": "Which of the following is a sign of a potential loan problem? （ ）", "options": [{"label": "A", "text": "Timely receipt of financial statements from the company with a loan", "isCorrect": false}, {"label": "B", "text": "Increases in the stock price of the company that has a loan", "isCorrect": false}, {"label": "C", "text": "Increases in earnings for each of the last three years of a company", "isCorrect": false}, {"label": "D", "text": "Changes in the methods used to account for inventory, depreciation and other items", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 126, "id": "2092916461994328070", "typeId": 1, "typeName": "单选题", "stem": "Loans extended to farm and ranch operations to assist in planting and harvesting crops and to support the feeding and care of livestock are known as: （ ）", "options": [{"label": "A", "text": "Real estate loans", "isCorrect": false}, {"label": "B", "text": "Commercial and industrial loans", "isCorrect": false}, {"label": "C", "text": "Land loans", "isCorrect": false}, {"label": "D", "text": "Agricultural loans", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 127, "id": "2092916461994328071", "typeId": 1, "typeName": "单选题", "stem": "Loans granted to businesses to cover such expenses as purchasing inventories, paying taxes, and meeting payrolls are known as: （ ）", "options": [{"label": "A", "text": "Commercial and industrial loans", "isCorrect": true}, {"label": "B", "text": "Agricultural loans", "isCorrect": false}, {"label": "C", "text": "Real estate loans", "isCorrect": false}, {"label": "D", "text": "Loans to individuals", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 128, "id": "2092916461994328072", "typeId": 1, "typeName": "单选题", "stem": "A lender that makes a loan to a minor would be violating which of the 6 C’s of lending? （ ）", "options": [{"label": "A", "text": "Character", "isCorrect": false}, {"label": "B", "text": "Capacity", "isCorrect": true}, {"label": "C", "text": "Cash", "isCorrect": false}, {"label": "D", "text": "Control", "isCorrect": false}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 129, "id": "2092916461994328073", "typeId": 1, "typeName": "单选题", "stem": "A lender that makes a loan that violates its written loan policy would be violating which of the 6 C’s of lending? （ ）", "options": [{"label": "A", "text": "Character", "isCorrect": false}, {"label": "B", "text": "Capacity", "isCorrect": false}, {"label": "C", "text": "Cash", "isCorrect": false}, {"label": "D", "text": "Control", "isCorrect": true}], "answer": "D", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 130, "id": "2092897318574620674", "typeId": 14, "typeName": "判断题", "stem": "According to the textbook, banks are those financial institutions that today offer the widest range of financial services of any business firm in the economy.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 131, "id": "2092897318574620675", "typeId": 14, "typeName": "判断题", "stem": "Managing the financial affairs and property of individuals and business firms falls under the type of banking service line known as cash management services.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 132, "id": "2092897318574620676", "typeId": 14, "typeName": "判断题", "stem": "The role performed by banks in the economy in which they transform savings into credit is known as the intermediation role.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 133, "id": "2092897318574620677", "typeId": 14, "typeName": "判断题", "stem": "The role performed by banks in which they stand behind their customers when those customers are unable to pay a debt obligation is known as the guarantor role.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 134, "id": "2092897318574620678", "typeId": 14, "typeName": "判断题", "stem": "When banks serve as conduits for government policy this is referred to as their agency role.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 135, "id": "2092897318574620679", "typeId": 14, "typeName": "判断题", "stem": "Financial leasing companies belong to non-bank financial institutions.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 136, "id": "2092897318574620680", "typeId": 14, "typeName": "判断题", "stem": "Large-sized State-owned National-operating Commercial Banks are those banks whose total assets are equal to or more than 2 trillion Yuan in China.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 137, "id": "2092897318574620681", "typeId": 14, "typeName": "判断题", "stem": "To set up village Banks in the county or city , its registered capital shall be not less than RMB 3 million in China.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 138, "id": "2092897318574620682", "typeId": 14, "typeName": "判断题", "stem": "Money-center banks usually service local communities, towns, and cities, offering a narrow menu of services to the public.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 139, "id": "2092897318578814978", "typeId": 14, "typeName": "判断题", "stem": "A greater proportion of major corporations have deserted the banking system in recent years to raise borrowed funds directly from the open market.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 140, "id": "2092897318578814979", "typeId": 14, "typeName": "判断题", "stem": "Lending institutions act as delegated monitors and can diversify and reduce their risk exposure, resulting in increased safety for savers’ funds.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 141, "id": "2092897318578814980", "typeId": 14, "typeName": "判断题", "stem": "Convergence refers to the fact that the number of bank mergers has increased in recent years.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 142, "id": "2092913668942893057", "typeId": 14, "typeName": "判断题", "stem": "Securities income is a financial output listed on a financial institution's Report of Condition.（ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 143, "id": "2092913668942893058", "typeId": 14, "typeName": "判断题", "stem": "Net loans on a bank's balance sheet are derived by deducting the allowance for loan losses from gross loans. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 144, "id": "2092913668942893059", "typeId": 14, "typeName": "判断题", "stem": "When a loan is classified as nonperforming any accrued interest recorded on the bank's books, but not actually received, must be deducted from a bank's loan revenues. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 145, "id": "2092913668942893060", "typeId": 14, "typeName": "判断题", "stem": "A bank displaying trading account securities on its balance sheet is serving as a security dealer and plans to sell those securities before they reach maturity. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 146, "id": "2092913668942893061", "typeId": 14, "typeName": "判断题", "stem": "Nondeposit borrowings are a financial input on a bank's balance sheet or Report of Condition. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 147, "id": "2092913668942893062", "typeId": 14, "typeName": "判断题", "stem": "Recoveries on loans previously charged off are added to the Provision for Loan Losses (PLL) account on a bank's income statement. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 148, "id": "2092913668942893063", "typeId": 14, "typeName": "判断题", "stem": "Loan-loss reserves set aside to cover a particular loan or loans expected to be a problem or present the bank with above-average risk are known as specific reserves. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 149, "id": "2092913668942893064", "typeId": 14, "typeName": "判断题", "stem": "Off-balance-sheet items for a bank are fee generating transactions which are not recorded on their balance sheet. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 150, "id": "2092913668942893065", "typeId": 14, "typeName": "判断题", "stem": "Short-term government securities can be used as the primary reserves by commercial banks. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 151, "id": "2092913668942893066", "typeId": 14, "typeName": "判断题", "stem": "In looking at comparative balance sheets, it can be seen that large banks rely more heavily on nondeposit borrowings while small banks rely more heavily on deposits. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 152, "id": "2092913668947087361", "typeId": 14, "typeName": "判断题", "stem": "The PLL is a cash expense item that is charged against a bank's current income, based on the inherent risk assessment of credits and equities. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 153, "id": "2092913668947087362", "typeId": 14, "typeName": "判断题", "stem": "Reverse repurchase agreements are a liability for commercial banks. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": true}, {"seq": 154, "id": "2092914522413940738", "typeId": 14, "typeName": "判断题", "stem": "Attempting to maximize a bank's stock value is the key objective for banks which should have priority over all other bank goals. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 155, "id": "2092914522413940739", "typeId": 14, "typeName": "判断题", "stem": "If the expected stream of future bank shareholder dividends rises, a bank's stock price should also rise, other factors held constant. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 156, "id": "2092914522413940740", "typeId": 14, "typeName": "判断题", "stem": "If the discount factor associated with the value of a bank's stock rises, the bank's stock price should rise, other factors held constant. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 157, "id": "2092914522413940741", "typeId": 14, "typeName": "判断题", "stem": "A bank's ROA equals its ROE times the ratio of total assets divided by total equity capital. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 158, "id": "2092914522418135042", "typeId": 14, "typeName": "判断题", "stem": "A bank's asset-utilization ratio reflects the mix and yield on the bank's portfolio of assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 159, "id": "2092914522418135043", "typeId": 14, "typeName": "判断题", "stem": "The bank's profit margin or ratio of net after-tax income to total operating revenue is a measure of financial leverage for a bank. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 160, "id": "2092914522418135044", "typeId": 14, "typeName": "判断题", "stem": "The ratio of a bank's net after-tax income to pre-tax net operating income is a measure of tax management efficiency. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 161, "id": "2092914522418135045", "typeId": 14, "typeName": "判断题", "stem": "The ratio of pre tax net operating income to total operating revenues is a measure of the effectiveness of a financial institution’s expense-control efficiency. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 162, "id": "2092914522418135046", "typeId": 14, "typeName": "判断题", "stem": "The ratio of non-performing assets to total loans and leases is a measure of credit risk in banking. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 163, "id": "2092914522418135047", "typeId": 14, "typeName": "判断题", "stem": "The measure of a bank's efficiency and return known as the \"earnings spread\" subtracts total interest expenses from all the bank's interest income and these two items are then divided by total assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 164, "id": "2092914522418135048", "typeId": 14, "typeName": "判断题", "stem": "The noninterest margin is generally positive for most banks. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 165, "id": "2092914522418135049", "typeId": 14, "typeName": "判断题", "stem": "Loans past due for 90 days or more are classified as nonperforming assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 166, "id": "2092914522418135050", "typeId": 14, "typeName": "判断题", "stem": "The ratio of cash and government securities to total assets is considered to be a measure of liquidity risk in banking. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 167, "id": "2092914522418135051", "typeId": 14, "typeName": "判断题", "stem": "Liquidity risk for a bank examines the quality of the bank's assets and, in particular, the quality of the bank's loans. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 168, "id": "2092914522418135052", "typeId": 14, "typeName": "判断题", "stem": "The bank's degree of asset utilization (AU) or ratio of total operating revenue to total assets is a measure of asset management efficiency, especially in terms of the mix and yield on assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 169, "id": "2092914522422329345", "typeId": 14, "typeName": "判断题", "stem": "The risk that a country or region's debtor is unable or refuses to repay bank debts is Country risk. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 170, "id": "2092914522422329346", "typeId": 14, "typeName": "判断题", "stem": "The possibility of losses caused by imperfect internal procedures, employees, information technology systems is the reputation risk for banks. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 171, "id": "2092914522422329347", "typeId": 14, "typeName": "判断题", "stem": "The deposit to loan ratio is a measure of liquidity risk. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 172, "id": "2092914693545738242", "typeId": 14, "typeName": "判断题", "stem": "Usually the principal goal of asset-liability management is to maximize or at least stabilize a bank's margin or spread. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 173, "id": "2092914693545738243", "typeId": 14, "typeName": "判断题", "stem": "Asset management strategy in banking assumes that the amount and kinds of deposits and other borrowed funds a bank attracts are determined largely by its management. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 174, "id": "2092914693545738244", "typeId": 14, "typeName": "判断题", "stem": "The ultimate goal of liability management is to gain control over a financial institution's sources of funds. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 175, "id": "2092914693545738245", "typeId": 14, "typeName": "判断题", "stem": "If interest rates fall when a bank is in an asset-sensitive position its net interest margin will rise. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 176, "id": "2092914693549932545", "typeId": 14, "typeName": "判断题", "stem": "A liability-sensitive bank will experience an increase in its net interest margin if interest rates rise. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 177, "id": "2092914693549932546", "typeId": 14, "typeName": "判断题", "stem": "Under the so-called liability management view in banking the key control lever banks possess over the volume and mix of their liabilities is price. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 178, "id": "2092914693549932547", "typeId": 14, "typeName": "判断题", "stem": "Under the so-called funds management view bank management's control over assets must be coordinated with its control over liabilities so that asset and liability management are internally consistent. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 179, "id": "2092914693549932548", "typeId": 14, "typeName": "判断题", "stem": "Bankers cannot determine the level or trend of market interest rates; instead, they can only react to the level and trend of rates. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 180, "id": "2092914693549932549", "typeId": 14, "typeName": "判断题", "stem": "Short-term interest rates tend to rise more slowly than long-term interest rates and to fall more slowly when all interest rates in the market are headed down. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 181, "id": "2092914693549932550", "typeId": 14, "typeName": "判断题", "stem": "A financial institution is liability sensitive if its interest-sensitive liabilities are less than its interest-sensitive assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 182, "id": "2092914693549932551", "typeId": 14, "typeName": "判断题", "stem": "If a bank's interest-sensitive assets and liabilities are equal than its interest revenues from assets and funding costs from liabilities will change at the same rate. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 183, "id": "2092914693549932552", "typeId": 14, "typeName": "判断题", "stem": "For most banks interest rates paid on liabilities tend to move more slowly than interest rates earned on assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 184, "id": "2092914693549932553", "typeId": 14, "typeName": "判断题", "stem": "Interest-sensitive gap techniques do not consider the impact of changing interest rates on stockholders equity. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 185, "id": "2092914693549932554", "typeId": 14, "typeName": "判断题", "stem": "Interest-sensitive gap, relative interest-sensitive gap and the interest-sensitivity ratio will often reach different conclusions as to whether the bank is asset or liability sensitive. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 186, "id": "2092914693554126850", "typeId": 14, "typeName": "判断题", "stem": "The yield curve is constructed using corporate bonds with different default risks so the bank can determine the risk/return tradeoff for default risk. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 187, "id": "2092914693554126851", "typeId": 14, "typeName": "判断题", "stem": "A bank with a positive duration gap experiencing a rise in interest rates will experience an increase in its net worth. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 188, "id": "2092914693554126852", "typeId": 14, "typeName": "判断题", "stem": "A bank with a duration gap of zero is immunized against changes in the value of net worth due to changes in interest rates in the market. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 189, "id": "2092914693554126853", "typeId": 14, "typeName": "判断题", "stem": "The change in the market price of an asset's price from a change in market interest rates is roughly equal to the asset's duration times the change the interest rate divided by the original interest rate. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 190, "id": "2092914693554126854", "typeId": 14, "typeName": "判断题", "stem": "If a Financial Institution's net interest margin is immune to interest-rate risk then so is its net worth. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 191, "id": "2092914693554126855", "typeId": 14, "typeName": "判断题", "stem": "A bond with a greater duration will have a smaller price change in percentage terms when interest rates change. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 192, "id": "2092915399474974721", "typeId": 14, "typeName": "判断题", "stem": "Liquid assets must have a reasonably stable price so that the market is deep enough to absorb the sale without a significant loss of value. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 193, "id": "2092915399474974722", "typeId": 14, "typeName": "判断题", "stem": "Asset liquidity management (or asset conversion) involves storing liquidity in assets, such as deposits and jumbo CDs. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 194, "id": "2092915399474974723", "typeId": 14, "typeName": "判断题", "stem": "Asset liquidity management (or asset conversion) involves storing liquidity in assets, such as cash and marketable securities. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 195, "id": "2092915399479169025", "typeId": 14, "typeName": "判断题", "stem": "Liquid assets generally have a stable price but are not necessarily reversible. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 196, "id": "2092915399479169026", "typeId": 14, "typeName": "判断题", "stem": "Asset conversion is considered to be a costless approach to liquidity management. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 197, "id": "2092915399479169027", "typeId": 14, "typeName": "判断题", "stem": "Borrowed liquidity (liability) management is less risky for a financial institution than is asset conversion. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 198, "id": "2092915399479169028", "typeId": 14, "typeName": "判断题", "stem": "According to the customer relationship doctrine a bank should turn down any loan requests for which it does not have enough deposits on hand but should help its borrowing customer obtain funds from some other source (such as by issuing a letter of credit to backstop the customer's loan from another lender). （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 199, "id": "2092915399479169029", "typeId": 14, "typeName": "判断题", "stem": "Most liquidity problems in banking arise from inside a bank, not from its customers. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 200, "id": "2092915399479169030", "typeId": 14, "typeName": "判断题", "stem": "The liquidity indicator, core deposits divided by total assets, is a measure of stored liquidity. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 201, "id": "2092915399479169031", "typeId": 14, "typeName": "判断题", "stem": "A bank's money position manager is responsible for insuring that the bank maintains an adequate level of legal reserves. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 202, "id": "2092915399479169032", "typeId": 14, "typeName": "判断题", "stem": "A financial institution's liquidity gap represents the difference between its sources and uses of liquid funds. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 203, "id": "2092915399479169033", "typeId": 14, "typeName": "判断题", "stem": "If a bank receives more checks deposited to the accounts it holds than checks drawn against its deposit accounts, the bank's legal reserves will tend to increase. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 204, "id": "2092915399479169034", "typeId": 14, "typeName": "判断题", "stem": "Banks making heavy use of borrowed sources of liquidity must wrestle with the problem of interest cost uncertainty. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 205, "id": "2092915399479169035", "typeId": 14, "typeName": "判断题", "stem": "The sources and uses of funds method of estimating a bank's liquidity requirements divides the bank's liabilities into three types (hot money, vulnerable funds and stable funds) and estimates the probability of each being withdrawn from the bank. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 206, "id": "2092915399479169036", "typeId": 14, "typeName": "判断题", "stem": "One of the problems with liquidity management for a bank is that there is a trade-off between bank liquidity and profitability. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 207, "id": "2092915399479169037", "typeId": 14, "typeName": "判断题", "stem": "Core deposit ratio is used as one of the liquidity indicators for depository institutions and is defined as the ratio of core deposits to total assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 208, "id": "2092915399479169038", "typeId": 14, "typeName": "判断题", "stem": "Loan commitments ratio measures the volume of promises a lender has made to its customers to provide credit up to pre-specified amount over a given time period. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 209, "id": "2092915399483363329", "typeId": 14, "typeName": "判断题", "stem": "The oldest approach to liquidity management is the asset liquidity management approach. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 210, "id": "2092915740173205506", "typeId": 14, "typeName": "判断题", "stem": "Deposits owned by commercial banks and held with other banks are called correspondent deposits. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 211, "id": "2092915740177399810", "typeId": 14, "typeName": "判断题", "stem": "The implicit interest rate on checkable deposits equals the difference between the cost of supplying deposit services to a customer and the amount of the service charge actually assessed that customer. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 212, "id": "2092915740177399811", "typeId": 14, "typeName": "判断题", "stem": "Demand deposits are among the most volatile and least predictable of a bank's sources of funds with the shortest potential maturity. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 213, "id": "2092915740177399812", "typeId": 14, "typeName": "判断题", "stem": "In general, the longer the maturity of a deposit, the lower the yield a financial institution must offer to its depositors because of the greater interest-rate risk the bank faces with longer-term deposits. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 214, "id": "2092915740177399813", "typeId": 14, "typeName": "判断题", "stem": "Interest-bearing checking accounts, on average, tend to generate lower net returns than regular (noninterest-bearing) checking accounts. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 215, "id": "2092915740177399814", "typeId": 14, "typeName": "判断题", "stem": "A bank has full control of its deposit prices in the long run. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 216, "id": "2092915740177399815", "typeId": 14, "typeName": "判断题", "stem": "Conditionally free deposits for customers mean that as long as the customers do not go above a certain level of deposits there are no monthly fees or per transaction charges. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 217, "id": "2092915740177399816", "typeId": 14, "typeName": "判断题", "stem": "When a bank temporarily offers higher than average interest rates or lower than average customer fees in order to attract new business they are practicing conditional pricing. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 218, "id": "2092915740177399817", "typeId": 14, "typeName": "判断题", "stem": "Cost-plus pricing generally calls for a bank to charge deposit service fees adequate to cover all the costs of offering the service plus a small margin for profit. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 219, "id": "2092915740177399818", "typeId": 14, "typeName": "判断题", "stem": "Core deposits are characterized by relatively high interest-rate elasticity. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 220, "id": "2092915740177399819", "typeId": 14, "typeName": "判断题", "stem": "Competition lowers the expected return to a bank from putting its deposits to work. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 221, "id": "2092915740181594114", "typeId": 14, "typeName": "判断题", "stem": "All Individuals should be entitled to a minimum level of financial services no matter their income level. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": true, "initWrong": false}, {"seq": 222, "id": "2092915995459518466", "typeId": 14, "typeName": "判断题", "stem": "In the field of banking, capital refers principally to those funds contributed by a bank's owners. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 223, "id": "2092915995459518467", "typeId": 14, "typeName": "判断题", "stem": "Capital and risk are intimately related to each other. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 224, "id": "2092915995459518468", "typeId": 14, "typeName": "判断题", "stem": "One of the fundamental purposes for regulating capital is to limit losses to the government arising from deposit insurance claims. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 225, "id": "2092915995459518469", "typeId": 14, "typeName": "判断题", "stem": "Deposit insurance subsidized by government encourages banks to increase their ratios of capital to deposits. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 226, "id": "2092915995463712770", "typeId": 14, "typeName": "判断题", "stem": "Tier 2 capital includes undivided profits. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 227, "id": "2092915995463712771", "typeId": 14, "typeName": "判断题", "stem": "Core tier 1 capital includes the surplus account for stock. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 228, "id": "2092915995463712772", "typeId": 14, "typeName": "判断题", "stem": "Under the Basel III agreement, tier 1 capital must be raised to a minimum of 4 percent of risk-weighted assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 229, "id": "2092915995463712773", "typeId": 14, "typeName": "判断题", "stem": "Under the Basel III agreement, core tier 1 capital must be raised to a minimum of 6 percent of risk-weighted assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 230, "id": "2092915995463712774", "typeId": 14, "typeName": "判断题", "stem": "Under the Basel III agreement, total capital must be raised to a minimum of 8 percent of risk-weighted assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 231, "id": "2092915995463712775", "typeId": 14, "typeName": "判断题", "stem": "Under the Basel III agreement, Countercyclical buffer capital must range 0~4 percent of risk-weighted assets. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 232, "id": "2092916515825844225", "typeId": 14, "typeName": "判断题", "stem": "The principal reason banks are chartered by government is to make loans to their customers. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 233, "id": "2092916515825844226", "typeId": 14, "typeName": "判断题", "stem": "Risk in banking tends to be concentrated in a bank’s loan portfolio. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 234, "id": "2092916515825844227", "typeId": 14, "typeName": "判断题", "stem": "Real estate lending is popular with bank, in part, due to the growth of the secondary mortgage market. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 235, "id": "2092916515825844228", "typeId": 14, "typeName": "判断题", "stem": "Smaller banks tend to emphasize wholesale banking services. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 236, "id": "2092916515825844229", "typeId": 14, "typeName": "判断题", "stem": "Retail credit in banking refers to such loans as residential mortgages and installment loans to individuals. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 237, "id": "2092916515825844230", "typeId": 14, "typeName": "判断题", "stem": "The letter “C” in the CAMELS rating system for banks refers to the “condition” of a bank. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 238, "id": "2092916515825844231", "typeId": 14, "typeName": "判断题", "stem": "The letter “M” in the CAMELS rating system for banks refers to the “management quality” of a bank. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 239, "id": "2092916515825844232", "typeId": 14, "typeName": "判断题", "stem": "The process of loan review means that a loan committee must generally approve a loan before the borrower is told the loan is approved. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 240, "id": "2092916515825844233", "typeId": 14, "typeName": "判断题", "stem": "Troubled loans normally are subject to more frequent review than are sound loans. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": true}, {"label": "B", "text": "错", "isCorrect": false}], "answer": "A", "officialAnalysis": "", "initFavorite": false, "initWrong": false}, {"seq": 241, "id": "2092916515830038529", "typeId": 14, "typeName": "判断题", "stem": "Credit card loans are generally more profitable for small and medium-size banks than for the largest banks. （ ）", "options": [{"label": "A", "text": "对", "isCorrect": false}, {"label": "B", "text": "错", "isCorrect": true}], "answer": "B", "officialAnalysis": "", "initFavorite": false, "initWrong": false}]};
+
+const STORAGE_KEYS = {
+  STATE: "cb_bank_state_v1",
+  EXTRA_QUESTIONS: "cb_bank_extra_questions_v1",
+  THEME: "cb_bank_theme_v1",
+};
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveJSON(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {
+    showToast("本地存储空间不足，请先导出备份！");
+  }
+}
+
+// Merge embedded questions + any extra merged questions in fixed deterministic order
+function buildQuestionList() {
+  const map = new Map();
+  for (const q of EMBEDDED_DATA.questions) {
+    map.set(q.id, { ...q });
+  }
+  const extra = loadJSON(STORAGE_KEYS.EXTRA_QUESTIONS, []);
+  for (const q of extra) {
+    if (!q || !q.id) continue;
+    if (!map.has(q.id)) {
+      map.set(q.id, { ...q });
+    }
+  }
+  const list = Array.from(map.values()).sort((a, b) => {
+    if (a.typeId !== b.typeId) return a.typeId - b.typeId;
+    return String(a.id).localeCompare(String(b.id));
+  });
+  list.forEach((q, i) => { q.seq = i + 1; });
+  return list;
+}
+
+let allQuestions = buildQuestionList();
+
+// Initialize user state
+const defaultState = (() => {
+  const favs = {};
+  const initWrong = {};
+  for (const q of allQuestions) {
+    if (q.initFavorite) favs[q.id] = true;
+    if (q.initWrong) initWrong[q.id] = true;
+  }
+  return {
+    answers: {},         // q.id -> selected label ("A" / "B" ...)
+    notes: {},           // q.id -> custom analysis string
+    favorites: favs,     // q.id -> true
+    wrongFlags: initWrong, // q.id -> true (platform wrong or answered wrong)
+    mode: "practice",    // "practice" | "study"
+    filter: "all",
+    currentId: allQuestions[0]?.id || null,
+  };
+})();
+
+let state = Object.assign({}, defaultState, loadJSON(STORAGE_KEYS.STATE, {}));
+state.answers = state.answers || {};
+state.notes = state.notes || {};
+state.favorites = state.favorites || {};
+state.wrongFlags = state.wrongFlags || {};
+
+let searchQuery = "";
+let editingNote = false;
+let revealedMap = {}; // temporary "show answer without answering" per question in practice mode
+
+function persistState() {
+  saveJSON(STORAGE_KEYS.STATE, state);
+}
+
+// Theme
+const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) ||
+  (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+document.documentElement.setAttribute("data-theme", savedTheme);
+document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatRichText(str) {
+  // Highlight currency amounts like $55 million / $1,000,000 cleanly without breaking anything
+  const safe = escapeHtml(str);
+  return safe.replace(/(\$[\d,]+(?:\.\d+)?(?:\s*(?:million|billion|thousand))?)/gi, '<span class="money">$1</span>');
+}
+
+function getEffectiveNote(q) {
+  if (Object.prototype.hasOwnProperty.call(state.notes, q.id)) {
+    return state.notes[q.id];
+  }
+  return q.officialAnalysis || "";
+}
+
+function hasNote(q) {
+  return getEffectiveNote(q).trim().length > 0;
+}
+
+function isAnsweredCorrect(q) {
+  const ans = state.answers[q.id];
+  return ans ? ans === q.answer : null;
+}
+
+function isWrongItem(q) {
+  const res = isAnsweredCorrect(q);
+  if (res === false) return true;
+  if (res === true) return false;
+  return !!state.wrongFlags[q.id];
+}
+
+function getFilteredQuestions() {
+  const kw = searchQuery.trim().toLowerCase();
+  return allQuestions.filter((q) => {
+    if (state.filter === "single" && q.typeId !== 1) return false;
+    if (state.filter === "judge" && q.typeId !== 14) return false;
+    if (state.filter === "todo" && state.answers[q.id]) return false;
+    if (state.filter === "wrong" && !isWrongItem(q)) return false;
+    if (state.filter === "fav" && !state.favorites[q.id]) return false;
+    if (state.filter === "hasNote" && !hasNote(q)) return false;
+    if (state.filter === "noNote" && hasNote(q)) return false;
+
+    if (kw) {
+      const hay = (
+        String(q.seq) + " " +
+        q.stem + " " +
+        q.options.map((o) => o.label + " " + o.text).join(" ") + " " +
+        getEffectiveNote(q)
+      ).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function ensureCurrentQuestion(filtered) {
+  if (!filtered.length) return null;
+  const found = filtered.find((q) => q.id === state.currentId);
+  if (found) return found;
+  state.currentId = filtered[0].id;
+  persistState();
+  return filtered[0];
+}
+
+function updateStatsAndBadges() {
+  let done = 0, ok = 0, wrong = 0, noted = 0;
+  for (const q of allQuestions) {
+    if (state.answers[q.id]) {
+      done++;
+      if (state.answers[q.id] === q.answer) ok++;
+    }
+    if (isWrongItem(q)) wrong++;
+    if (hasNote(q)) noted++;
+  }
+  document.getElementById("stDone").textContent = done;
+  document.getElementById("stOk").textContent = ok;
+  document.getElementById("stErr").textContent = wrong;
+  document.getElementById("stNote").textContent = noted;
+  document.getElementById("totalBadge").textContent = `共 ${allQuestions.length} 题 · 顺序刷题`;
+  document.getElementById("jumpInput").max = allQuestions.length;
+}
+
+function renderSidebarGrid(filtered, current) {
+  const container = document.getElementById("gridScroll");
+  if (!filtered.length) {
+    container.innerHTML = '<div style="padding:24px 8px;text-align:center;color:var(--text-subtle);font-size:13px;">当前筛选条件下暂无题目</div>';
+    return;
+  }
+
+  const singles = filtered.filter((q) => q.typeId === 1);
+  const judges = filtered.filter((q) => q.typeId === 14);
+  const others = filtered.filter((q) => q.typeId !== 1 && q.typeId !== 14);
+
+  const renderGroup = (title, items) => {
+    if (!items.length) return "";
+    const cells = items.map((q) => {
+      const ans = state.answers[q.id];
+      const cls = ["q-cell"];
+      if (ans) cls.push(ans === q.answer ? "correct" : "wrong");
+      else if (state.wrongFlags[q.id]) cls.push("wrong");
+      if (current && q.id === current.id) cls.push("current");
+      const dots =
+        (hasNote(q) ? '<i class="dot-note" title="已有解析"></i>' : "") +
+        (state.favorites[q.id] ? '<i class="dot-fav" title="已收藏"></i>' : "");
+      return `<button class="${cls.join(" ")}" data-qid="${q.id}" title="第 ${q.seq} 题">${q.seq}${dots}</button>`;
+    }).join("");
+    return `<div class="grid-section-title"><span>${title}</span><span>${items.length} 题</span></div><div class="q-grid">${cells}</div>`;
+  };
+
+  container.innerHTML =
+    renderGroup("单选题", singles) +
+    renderGroup("判断题", judges) +
+    renderGroup("其他题型", others);
+
+  // Scroll active cell into view smoothly if needed
+  const activeEl = container.querySelector(".q-cell.current");
+  if (activeEl) {
+    activeEl.scrollIntoView({ block: "nearest", behavior: "auto" });
+  }
+}
+
+function renderStage(filtered, q) {
+  const stage = document.getElementById("stage");
+  if (!q) {
+    stage.innerHTML = `
+      <div class="card empty-state">
+        <div style="font-size:18px;font-weight:700;margin-bottom:8px;">没有匹配的题目</div>
+        <div style="font-size:13.5px;margin-bottom:16px;">试试切换顶部筛选条件或清空搜索关键词</div>
+        <button class="btn btn-primary" id="resetFilterBtn">查看全部题目</button>
+      </div>`;
+    const btn = document.getElementById("resetFilterBtn");
+    if (btn) btn.onclick = () => {
+      state.filter = "all";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchClear").classList.remove("show");
+      syncFilterPills();
+      renderAll();
+    };
+    return;
+  }
+
+  const idxInFiltered = filtered.findIndex((item) => item.id === q.id);
+  const prevQ = idxInFiltered > 0 ? filtered[idxInFiltered - 1] : null;
+  const nextQ = idxInFiltered < filtered.length - 1 ? filtered[idxInFiltered + 1] : null;
+
+  const userAns = state.answers[q.id] || null;
+  const showSolution = state.mode === "study" || !!userAns || !!revealedMap[q.id];
+  const isFav = !!state.favorites[q.id];
+  const noteText = getEffectiveNote(q);
+
+  const optionsHtml = q.options.map((o) => {
+    const cls = ["opt"];
+    let mark = "";
+    if (showSolution) {
+      if (o.isCorrect) {
+        cls.push("is-correct");
+        mark = userAns === o.label ? "✓ 你的选择 · 正确" : "✓ 正确答案";
+      } else if (userAns === o.label) {
+        cls.push("is-wrong");
+        mark = "✗ 你的选择";
+      }
+    }
+    return `
+      <button class="${cls.join(" ")}" data-opt="${escapeHtml(o.label)}">
+        <span class="opt-key">${escapeHtml(o.label)}</span>
+        <span class="opt-text">${formatRichText(o.text)}</span>
+        ${mark ? `<span class="opt-mark">${mark}</span>` : ""}
+      </button>`;
+  }).join("");
+
+  let answerBarHtml = "";
+  if (showSolution) {
+    let barCls = "answer-bar";
+    let statusText = "背题 / 查看答案";
+    if (userAns) {
+      if (userAns === q.answer) {
+        barCls += " ok";
+        statusText = "✅ 回答正确";
+      } else {
+        barCls += " err";
+        statusText = `❌ 回答错误（你选了 ${userAns}）`;
+      }
+    }
+    answerBarHtml = `
+      <div class="${barCls}">
+        <div class="answer-summary">
+          <strong>${statusText}</strong>
+          <span>正确答案：<strong style="color:var(--ok)">${escapeHtml(q.answer)}</strong></span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          ${userAns ? `<button class="btn btn-sm" id="redoBtn">重做本题</button>` : ""}
+          ${(!userAns && state.mode === "practice") ? `<button class="btn btn-sm" id="hideAnsBtn">隐藏答案</button>` : ""}
+        </div>
+      </div>`;
+  } else {
+    answerBarHtml = `
+      <div class="answer-bar">
+        <span style="color:var(--text-muted);font-size:13px;">点击上方选项作答，或直接查看答案与解析</span>
+        <button class="btn btn-sm" id="revealAnsBtn">查看答案与解析</button>
+      </div>`;
+  }
+
+  let analysisBodyHtml = "";
+  if (editingNote) {
+    analysisBodyHtml = `
+      <div class="analysis-editor">
+        <textarea class="analysis-textarea" id="noteTextarea" placeholder="在这里输入你的解析、解题公式、知识点总结或易错提醒...">${escapeHtml(noteText)}</textarea>
+        <div class="editor-actions">
+          <span class="editor-hint">支持自由换行 · 按 Ctrl + Enter 快速保存</span>
+          <div style="display:flex;gap:8px;">
+            ${noteText ? `<button class="btn btn-sm" id="clearNoteBtn" style="color:var(--err);">清空解析</button>` : ""}
+            <button class="btn btn-sm" id="cancelNoteBtn">取消</button>
+            <button class="btn btn-primary btn-sm" id="saveNoteBtn">保存解析</button>
+          </div>
+        </div>
+      </div>`;
+  } else if (noteText.trim()) {
+    analysisBodyHtml = `<div class="analysis-box">${formatRichText(noteText)}</div>`;
+  } else {
+    analysisBodyHtml = `<div class="analysis-box analysis-empty">暂无解析。点击右上角「添加解析」（或按 E 键）即可写下你自己的解析并自动保存。</div>`;
+  }
+
+  const wrongBadge = isWrongItem(q) ? `<span class="tag-wrong">错题本</span>` : "";
+
+  stage.innerHTML = `
+    <article class="card">
+      <div class="q-meta">
+        <div class="q-meta-left">
+          <span class="q-num">第 ${q.seq} / ${allQuestions.length} 题</span>
+          <span class="q-type">${escapeHtml(q.typeName)}</span>
+          ${wrongBadge}
+          ${state.filter !== "all" || searchQuery.trim() ? `<span class="badge">筛选列表 ${idxInFiltered + 1}/${filtered.length}</span>` : ""}
+        </div>
+        <div class="q-meta-right">
+          <button class="btn btn-sm" id="toggleWrongBtn" title="加入或移出错题本">${isWrongItem(q) ? "移出错题" : "+ 标记错题"}</button>
+          <button class="btn btn-sm" id="favBtn" style="${isFav ? "border-color:var(--warn-border);background:var(--warn-soft);color:var(--warn);" : ""}">
+            ${isFav ? "★ 已收藏" : "☆ 收藏"}
+          </button>
+        </div>
+      </div>
+
+      <div class="q-stem">${formatRichText(q.stem)}</div>
+
+      <div class="options" id="optionsBox">${optionsHtml}</div>
+
+      ${answerBarHtml}
+    </article>
+
+    <section class="analysis-card">
+      <div class="analysis-head">
+        <div class="analysis-title">
+          <span>📝 题目解析</span>
+          ${noteText.trim() ? '<span class="badge" style="color:var(--note-dot);">已自定义</span>' : '<span class="badge">未填写</span>'}
+        </div>
+        ${!editingNote ? `<button class="btn btn-sm ${noteText.trim() ? "" : "btn-primary"}" id="editNoteBtn">${noteText.trim() ? "编辑解析 (E)" : "+ 添加解析 (E)"}</button>` : ""}
+      </div>
+      ${analysisBodyHtml}
+    </section>
+
+    <div class="nav-bar">
+      <button class="btn" id="prevBtn" ${prevQ ? "" : "disabled"}>← 上一题${prevQ ? ` (#${prevQ.seq})` : ""}</button>
+      <div class="shortcut-hint">快捷键：← / → 切题 · 1-4 选选项 · E 编辑解析 · Space 看答案</div>
+      <button class="btn btn-primary" id="nextBtn" ${nextQ ? "" : "disabled"}>下一题${nextQ ? ` (#${nextQ.seq})` : ""} →</button>
+    </div>
+  `;
+
+  // Bind events
+  stage.querySelectorAll(".opt").forEach((btn) => {
+    btn.onclick = () => {
+      if (state.mode === "study") return;
+      const chosen = btn.dataset.opt;
+      state.answers[q.id] = chosen;
+      if (chosen !== q.answer) {
+        state.wrongFlags[q.id] = true;
+      }
+      persistState();
+      renderAll();
+    };
+  });
+
+  const revealBtn = document.getElementById("revealAnsBtn");
+  if (revealBtn) revealBtn.onclick = () => { revealedMap[q.id] = true; renderAll(); };
+
+  const hideBtn = document.getElementById("hideAnsBtn");
+  if (hideBtn) hideBtn.onclick = () => { delete revealedMap[q.id]; renderAll(); };
+
+  const redoBtn = document.getElementById("redoBtn");
+  if (redoBtn) redoBtn.onclick = () => {
+    delete state.answers[q.id];
+    delete revealedMap[q.id];
+    persistState();
+    renderAll();
+  };
+
+  document.getElementById("favBtn").onclick = () => {
+    if (state.favorites[q.id]) delete state.favorites[q.id];
+    else state.favorites[q.id] = true;
+    persistState();
+    renderAll();
+  };
+
+  document.getElementById("toggleWrongBtn").onclick = () => {
+    if (isWrongItem(q)) {
+      delete state.wrongFlags[q.id];
+      if (state.answers[q.id] && state.answers[q.id] !== q.answer) {
+        delete state.answers[q.id];
+      }
+      showToast("已移出错题本");
+    } else {
+      state.wrongFlags[q.id] = true;
+      showToast("已加入错题本");
+    }
+    persistState();
+    renderAll();
+  };
+
+  const editBtn = document.getElementById("editNoteBtn");
+  if (editBtn) editBtn.onclick = () => {
+    editingNote = true;
+    renderAll();
+    const ta = document.getElementById("noteTextarea");
+    if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+  };
+
+  const saveBtn = document.getElementById("saveNoteBtn");
+  if (saveBtn) {
+    const doSave = () => {
+      const val = document.getElementById("noteTextarea").value.trim();
+      if (val) state.notes[q.id] = val;
+      else delete state.notes[q.id];
+      editingNote = false;
+      persistState();
+      renderAll();
+      showToast("解析已保存");
+    };
+    saveBtn.onclick = doSave;
+    const ta = document.getElementById("noteTextarea");
+    ta.onkeydown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        doSave();
+      } else if (e.key === "Escape") {
+        editingNote = false;
+        renderAll();
+      }
+    };
+  }
+
+  const cancelBtn = document.getElementById("cancelNoteBtn");
+  if (cancelBtn) cancelBtn.onclick = () => { editingNote = false; renderAll(); };
+
+  const clearNoteBtn = document.getElementById("clearNoteBtn");
+  if (clearNoteBtn) clearNoteBtn.onclick = () => {
+    delete state.notes[q.id];
+    editingNote = false;
+    persistState();
+    renderAll();
+    showToast("已清空本题解析");
+  };
+
+  const prevBtn = document.getElementById("prevBtn");
+  if (prevBtn && prevQ) prevBtn.onclick = () => goToQuestion(prevQ.id);
+
+  const nextBtn = document.getElementById("nextBtn");
+  if (nextBtn && nextQ) nextBtn.onclick = () => goToQuestion(nextQ.id);
+}
+
+function goToQuestion(id) {
+  editingNote = false;
+  state.currentId = id;
+  persistState();
+  renderAll();
+  document.getElementById("mainScroll").scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function syncFilterPills() {
+  document.querySelectorAll("#filterPills .pill").forEach((p) => {
+    p.classList.toggle("active", p.dataset.filter === state.filter);
+  });
+}
+
+function syncModeButtons() {
+  document.getElementById("modePractice").classList.toggle("active", state.mode === "practice");
+  document.getElementById("modeStudy").classList.toggle("active", state.mode === "study");
+}
+
+function renderAll() {
+  updateStatsAndBadges();
+  syncFilterPills();
+  syncModeButtons();
+  const filtered = getFilteredQuestions();
+  const current = ensureCurrentQuestion(filtered);
+  renderSidebarGrid(filtered, current);
+  renderStage(filtered, current);
+}
+
+// Sidebar clicks (delegated)
+function setSidebarOpen(open) {
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("sidebarBackdrop");
+  sb.classList.toggle("collapsed", !open);
+  if (window.innerWidth <= 900) {
+    bd.classList.toggle("show", open);
+  } else {
+    bd.classList.remove("show");
+  }
+}
+
+document.getElementById("sidebarBackdrop").addEventListener("click", () => setSidebarOpen(false));
+
+document.getElementById("gridScroll").addEventListener("click", (e) => {
+  const cell = e.target.closest(".q-cell");
+  if (!cell) return;
+  goToQuestion(cell.dataset.qid);
+  if (window.innerWidth <= 900) {
+    setSidebarOpen(false);
+  }
+});
+
+// Filter pills
+document.getElementById("filterPills").addEventListener("click", (e) => {
+  const pill = e.target.closest(".pill");
+  if (!pill) return;
+  editingNote = false;
+  state.filter = pill.dataset.filter;
+  persistState();
+  renderAll();
+});
+
+// Search
+const searchInput = document.getElementById("searchInput");
+const searchClear = document.getElementById("searchClear");
+searchInput.addEventListener("input", () => {
+  searchQuery = searchInput.value;
+  searchClear.classList.toggle("show", searchQuery.length > 0);
+  renderAll();
+});
+searchClear.addEventListener("click", () => {
+  searchQuery = "";
+  searchInput.value = "";
+  searchClear.classList.remove("show");
+  renderAll();
+});
+
+// Jump to exact question number (1..N)
+function doJump() {
+  const num = parseInt(document.getElementById("jumpInput").value, 10);
+  if (!num || num < 1 || num > allQuestions.length) {
+    showToast(`请输入 1 ~ ${allQuestions.length} 之间的题号`);
+    return;
+  }
+  const target = allQuestions[num - 1];
+  // If current filter hides the target, switch to "all" automatically so user always reaches it
+  const filtered = getFilteredQuestions();
+  if (!filtered.some((q) => q.id === target.id)) {
+    state.filter = "all";
+    searchQuery = "";
+    searchInput.value = "";
+    searchClear.classList.remove("show");
+  }
+  goToQuestion(target.id);
+  document.getElementById("jumpInput").value = "";
+}
+document.getElementById("jumpBtn").addEventListener("click", doJump);
+document.getElementById("jumpInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); doJump(); }
+});
+
+// Mode switch
+document.getElementById("modePractice").addEventListener("click", () => {
+  state.mode = "practice";
+  persistState();
+  renderAll();
+});
+document.getElementById("modeStudy").addEventListener("click", () => {
+  state.mode = "study";
+  persistState();
+  renderAll();
+});
+
+// Sidebar toggle & Theme toggle
+document.getElementById("toggleSidebarBtn").addEventListener("click", () => {
+  const isCollapsed = document.getElementById("sidebar").classList.contains("collapsed");
+  setSidebarOpen(isCollapsed);
+});
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem(STORAGE_KEYS.THEME, next);
+  document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+});
+
+// Modal controls
+const dataModal = document.getElementById("dataModal");
+document.getElementById("dataBtn").addEventListener("click", () => dataModal.classList.add("open"));
+document.getElementById("closeModalBtn").addEventListener("click", () => dataModal.classList.remove("open"));
+dataModal.addEventListener("click", (e) => { if (e.target === dataModal) dataModal.classList.remove("open"); });
+
+// Export backup (notes + progress + favorites + wrongFlags)
+document.getElementById("exportBackupBtn").addEventListener("click", () => {
+  const backup = {
+    type: "cb_bank_backup_v1",
+    exportedAt: new Date().toISOString(),
+    notesCount: Object.keys(state.notes).length,
+    state,
+    extraQuestions: loadJSON(STORAGE_KEYS.EXTRA_QUESTIONS, []),
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `商业银行业务与经营-解析与进度备份-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  showToast("已导出解析与进度备份");
+});
+
+// Import backup OR plain notes map ({ questionId: "解析文本" })
+document.getElementById("importBackupBtn").addEventListener("click", () => {
+  document.getElementById("importBackupFile").click();
+});
+document.getElementById("importBackupFile").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (parsed.type === "cb_bank_backup_v1" && parsed.state) {
+      state.answers = Object.assign({}, state.answers, parsed.state.answers || {});
+      state.notes = Object.assign({}, state.notes, parsed.state.notes || {});
+      state.favorites = Object.assign({}, state.favorites, parsed.state.favorites || {});
+      state.wrongFlags = Object.assign({}, state.wrongFlags, parsed.state.wrongFlags || {});
+      if (Array.isArray(parsed.extraQuestions) && parsed.extraQuestions.length) {
+        const curExtra = loadJSON(STORAGE_KEYS.EXTRA_QUESTIONS, []);
+        const m = new Map(curExtra.map((q) => [q.id, q]));
+        parsed.extraQuestions.forEach((q) => { if (q && q.id) m.set(q.id, q); });
+        saveJSON(STORAGE_KEYS.EXTRA_QUESTIONS, Array.from(m.values()));
+        allQuestions = buildQuestionList();
+      }
+      persistState();
+      renderAll();
+      dataModal.classList.remove("open");
+      showToast("已恢复备份（含自定义解析与进度）");
+    } else if (parsed.notes && typeof parsed.notes === "object") {
+      Object.assign(state.notes, parsed.notes);
+      persistState();
+      renderAll();
+      dataModal.classList.remove("open");
+      showToast(`已导入 ${Object.keys(parsed.notes).length} 条解析`);
+    } else if (typeof parsed === "object" && !Array.isArray(parsed)) {
+      let cnt = 0;
+      for (const [k, v] of Object.entries(parsed)) {
+        if (typeof v === "string" && v.trim()) { state.notes[k] = v.trim(); cnt++; }
+      }
+      if (cnt > 0) {
+        persistState();
+        renderAll();
+        dataModal.classList.remove("open");
+        showToast(`已批量导入 ${cnt} 条自定义解析`);
+      } else {
+        showToast("文件格式不识别");
+      }
+    }
+  } catch (err) {
+    showToast("导入失败：JSON 格式错误");
+  }
+});
+
+// Merge newly extracted question bank JSON (e.g. commercial_bank_241.json)
+document.getElementById("mergeBankBtn").addEventListener("click", () => {
+  document.getElementById("mergeBankFile").click();
+});
+document.getElementById("mergeBankFile").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const incoming = Array.isArray(parsed) ? parsed : (parsed.questions || []);
+    if (!incoming.length) { showToast("未在文件中找到 questions 数组"); return; }
+
+    const existingIds = new Set(allQuestions.map((q) => q.id));
+    const curExtra = loadJSON(STORAGE_KEYS.EXTRA_QUESTIONS, []);
+    let added = 0;
+
+    for (const rawQ of incoming) {
+      const id = String(rawQ.questionId || rawQ.id || "");
+      if (!id || existingIds.has(id)) continue;
+      const tid = Number(rawQ.questionTypeId || rawQ.typeId || 0);
+      const tname = tid === 1 ? "单选题" : tid === 14 ? "判断题" : (rawQ.questionTypeName || rawQ.typeName || "其他");
+      const rawOpts = rawQ.options || rawQ.optionList || [];
+      const opts = rawOpts
+        .map((o, oi) => ({
+          label: String(o.label ?? o.orderNo ?? String.fromCharCode(65 + oi)).trim(),
+          text: String(o.text ?? o.content ?? "").replace(/<br\s*\/?>/gi, "\n").trim(),
+          isCorrect: o.isCorrect === true || Number(o.isCorrect) === 1,
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label));
+      const answer = opts.filter((o) => o.isCorrect).map((o) => o.label).join("");
+      curExtra.push({
+        id,
+        typeId: tid,
+        typeName: tname,
+        stem: String(rawQ.stem ?? rawQ.content ?? "").replace(/<br\s*\/?>/gi, "\n").trim(),
+        options: opts,
+        answer,
+        officialAnalysis: String(rawQ.officialAnalysis ?? rawQ.answerAnalysis ?? "").replace(/<br\s*\/?>/gi, "\n").trim(),
+        initFavorite: !!rawQ.isFavorite,
+        initWrong: !!rawQ.isWrong,
+      });
+      existingIds.add(id);
+      added++;
+    }
+
+    saveJSON(STORAGE_KEYS.EXTRA_QUESTIONS, curExtra);
+    allQuestions = buildQuestionList();
+    renderAll();
+    dataModal.classList.remove("open");
+    showToast(added > 0 ? `成功合并 ${added} 道新题，当前共 ${allQuestions.length} 题！` : `无新增题目（当前已有全部 ${allQuestions.length} 题）`);
+  } catch (err) {
+    showToast("合并失败：请确认是导出的题库 JSON 文件");
+  }
+});
+
+// Reset answers only (keeps all notes and favorites)
+document.getElementById("resetAnswersBtn").addEventListener("click", () => {
+  if (!confirm("确定清空所有已选作答记录吗？（你写的自定义解析和收藏会完整保留）")) return;
+  state.answers = {};
+  revealedMap = {};
+  persistState();
+  renderAll();
+  dataModal.classList.remove("open");
+  showToast("已清空作答记录，解析和收藏已保留");
+});
+
+// Keyboard shortcuts (disabled when typing in inputs or editing notes)
+document.addEventListener("keydown", (e) => {
+  const tag = (document.activeElement?.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea" || editingNote || dataModal.classList.contains("open")) return;
+
+  const filtered = getFilteredQuestions();
+  const idx = filtered.findIndex((q) => q.id === state.currentId);
+  const current = filtered[idx];
+  if (!current) return;
+
+  if (e.key === "ArrowLeft" && idx > 0) {
+    e.preventDefault();
+    goToQuestion(filtered[idx - 1].id);
+  } else if (e.key === "ArrowRight" && idx < filtered.length - 1) {
+    e.preventDefault();
+    goToQuestion(filtered[idx + 1].id);
+  } else if (e.key.toLowerCase() === "e") {
+    e.preventDefault();
+    editingNote = true;
+    renderAll();
+    const ta = document.getElementById("noteTextarea");
+    if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+  } else if (e.key === " ") {
+    if (state.mode === "practice" && !state.answers[current.id]) {
+      e.preventDefault();
+      revealedMap[current.id] = !revealedMap[current.id];
+      renderAll();
+    }
+  } else if (/^[1-9]$/.test(e.key) && state.mode === "practice") {
+    const optIdx = Number(e.key) - 1;
+    if (current.options[optIdx]) {
+      e.preventDefault();
+      const chosen = current.options[optIdx].label;
+      state.answers[current.id] = chosen;
+      if (chosen !== current.answer) state.wrongFlags[current.id] = true;
+      persistState();
+      renderAll();
+    }
+  }
+});
+
+// Touch swipe left/right to navigate prev/next on mobile & iPad
+let touchStartX = 0, touchStartY = 0;
+const mainScrollEl = document.getElementById("mainScroll");
+mainScrollEl.addEventListener("touchstart", (e) => {
+  if (editingNote || dataModal.classList.contains("open") || e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+mainScrollEl.addEventListener("touchend", (e) => {
+  if (!touchStartX || editingNote || dataModal.classList.contains("open")) { touchStartX = 0; return; }
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  touchStartX = 0;
+  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    const filtered = getFilteredQuestions();
+    const idx = filtered.findIndex((q) => q.id === state.currentId);
+    if (dx < 0 && idx >= 0 && idx < filtered.length - 1) goToQuestion(filtered[idx + 1].id);
+    else if (dx > 0 && idx > 0) goToQuestion(filtered[idx - 1].id);
+  }
+}, { passive: true });
+
+// Initial render
+if (window.innerWidth <= 900) {
+  setSidebarOpen(false);
+}
+renderAll();
+</script>
+</body>
+</html>
