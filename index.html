@@ -926,9 +926,9 @@
     </div>
 
     <div class="stats-strip">
-      <div class="stat-cell"><b id="stDone">0</b>已刷</div>
-      <div class="stat-cell ok"><b id="stOk">0</b>答对</div>
-      <div class="stat-cell err"><b id="stErr">0</b>错题</div>
+      <div class="stat-cell"><b id="stDone">0</b>本轮已刷</div>
+      <div class="stat-cell ok"><b id="stOk">0</b>本轮答对</div>
+      <div class="stat-cell err"><b id="stErr">0</b>错题本</div>
       <div class="stat-cell note"><b id="stNote">0</b>自改解析</div>
     </div>
 
@@ -954,7 +954,7 @@
       <h3>数据管理（备份 · 恢复 · 合并补题）</h3>
       <button class="btn btn-icon btn-ghost" id="closeModalBtn">✕</button>
     </div>
-    <p>全库 241 题已自带中英文译文与秒记解析。你的做题进度、错题本、收藏和自定义修改的解析均自动保存在当前设备本地。</p>
+    <p>全库 241 题已自带中英文译文与秒记解析。<strong>退出网页后，所有做对/做错的题会自动恢复未作答状态方便重复刷题</strong>；做错的题、错题本、收藏和自定义解析均永久保存在本地。</p>
 
     <div class="modal-section">
       <h4>1. 解析与刷题进度备份</h4>
@@ -977,7 +977,7 @@
     <div class="modal-section">
       <h4>3. 重置选项</h4>
       <div class="modal-row">
-        <button class="btn btn-sm" id="resetAnswersBtn">仅清空做题记录（保留所有解析和收藏）</button>
+        <button class="btn btn-sm" id="resetAnswersBtn">立即重置本轮作答状态（保留错题本、解析和收藏）</button>
       </div>
     </div>
   </div>
@@ -1044,7 +1044,6 @@ const defaultState = (() => {
     if (q.initWrong) initWrong[q.id] = true;
   }
   return {
-    answers: {},
     notes: {},
     favorites: favs,
     wrongFlags: initWrong,
@@ -1054,13 +1053,26 @@ const defaultState = (() => {
   };
 })();
 
-let state = Object.assign({}, defaultState, loadJSON(STORAGE_KEYS.STATE, {}));
-state.answers = state.answers || {};
+const savedStateRaw = loadJSON(STORAGE_KEYS.STATE, {});
+let state = Object.assign({}, defaultState, savedStateRaw);
 state.notes = state.notes || {};
 state.favorites = state.favorites || {};
 state.wrongFlags = state.wrongFlags || {};
+// Migrate any legacy persisted wrong answers into permanent wrongFlags, then drop persisted answers
+if (savedStateRaw && savedStateRaw.answers && typeof savedStateRaw.answers === "object") {
+  const qById = new Map(allQuestions.map((q) => [q.id, q]));
+  for (const [qid, chosen] of Object.entries(savedStateRaw.answers)) {
+    const qObj = qById.get(qid);
+    if (qObj && chosen && chosen !== qObj.answer) {
+      state.wrongFlags[qid] = true;
+    }
+  }
+}
+delete state.answers;
 if (state.filter === "hasNote" || state.filter === "noNote") state.filter = "all";
 
+// Session-only answers: never saved to localStorage; automatically reset when exiting/reopening the page
+let sessionAnswers = {};
 let searchQuery = "";
 let editingNote = false;
 let revealedMap = {};
@@ -1069,8 +1081,47 @@ let showStemZh = false;
 let showOptsZh = false;
 
 function persistState() {
-  saveJSON(STORAGE_KEYS.STATE, state);
+  const toSave = {
+    notes: state.notes,
+    favorites: state.favorites,
+    wrongFlags: state.wrongFlags,
+    mode: state.mode,
+    filter: state.filter,
+    currentId: state.currentId,
+  };
+  saveJSON(STORAGE_KEYS.STATE, toSave);
 }
+// Clean legacy answers from localStorage immediately on load
+persistState();
+
+function resetSessionAnswers(silent) {
+  const hadProgress = Object.keys(sessionAnswers).length > 0 || Object.keys(revealedMap).length > 0;
+  sessionAnswers = {};
+  revealedMap = {};
+  showStemZh = false;
+  showOptsZh = false;
+  if (hadProgress) {
+    renderAll();
+    if (!silent) showToast("已自动重置作答状态，可直接重新刷题（错题本已保留）");
+  }
+}
+
+// Auto-reset session answers when leaving/closing page or returning after leaving the app (iPad PWA / Safari)
+let hiddenAt = 0;
+window.addEventListener("pagehide", () => {
+  sessionAnswers = {};
+  revealedMap = {};
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    hiddenAt = Date.now();
+  } else if (hiddenAt && Date.now() - hiddenAt >= 10000) {
+    hiddenAt = 0;
+    resetSessionAnswers(false);
+  } else {
+    hiddenAt = 0;
+  }
+});
 
 // Theme
 const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) ||
@@ -1133,14 +1184,11 @@ function getEffectiveNote(q) {
 }
 
 function isAnsweredCorrect(q) {
-  const ans = state.answers[q.id];
+  const ans = sessionAnswers[q.id];
   return ans ? ans === q.answer : null;
 }
 
 function isWrongItem(q) {
-  const res = isAnsweredCorrect(q);
-  if (res === false) return true;
-  if (res === true) return false;
   return !!state.wrongFlags[q.id];
 }
 
@@ -1149,7 +1197,7 @@ function getFilteredQuestions() {
   return allQuestions.filter((q) => {
     if (state.filter === "single" && q.typeId !== 1) return false;
     if (state.filter === "judge" && q.typeId !== 14) return false;
-    if (state.filter === "todo" && state.answers[q.id]) return false;
+    if (state.filter === "todo" && sessionAnswers[q.id]) return false;
     if (state.filter === "wrong" && !isWrongItem(q)) return false;
     if (state.filter === "fav" && !state.favorites[q.id]) return false;
     if (state.filter === "customNote" && !hasCustomNote(q)) return false;
@@ -1180,9 +1228,9 @@ function ensureCurrentQuestion(filtered) {
 function updateStatsAndBadges() {
   let done = 0, ok = 0, wrong = 0, customNoted = 0;
   for (const q of allQuestions) {
-    if (state.answers[q.id]) {
+    if (sessionAnswers[q.id]) {
       done++;
-      if (state.answers[q.id] === q.answer) ok++;
+      if (sessionAnswers[q.id] === q.answer) ok++;
     }
     if (isWrongItem(q)) wrong++;
     if (hasCustomNote(q)) customNoted++;
@@ -1209,7 +1257,7 @@ function renderSidebarGrid(filtered, current) {
   const renderGroup = (title, items) => {
     if (!items.length) return "";
     const cells = items.map((q) => {
-      const ans = state.answers[q.id];
+      const ans = sessionAnswers[q.id];
       const cls = ["q-cell"];
       if (ans) cls.push(ans === q.answer ? "correct" : "wrong");
       else if (state.wrongFlags[q.id]) cls.push("wrong");
@@ -1258,7 +1306,7 @@ function renderStage(filtered, q) {
   const prevQ = idxInFiltered > 0 ? filtered[idxInFiltered - 1] : null;
   const nextQ = idxInFiltered < filtered.length - 1 ? filtered[idxInFiltered + 1] : null;
 
-  const userAns = state.answers[q.id] || null;
+  const userAns = sessionAnswers[q.id] || null;
   const showSolution = state.mode === "study" || !!userAns || !!revealedMap[q.id];
   const isFav = !!state.favorites[q.id];
   const isCustom = hasCustomNote(q);
@@ -1337,6 +1385,8 @@ function renderStage(filtered, q) {
           </div>
         </div>
       </div>`;
+  } else if (!showSolution) {
+    analysisBodyHtml = `<div class="analysis-box"><div class="analysis-empty">刷题模式：请先作答，选完选项后自动显示答案与秒记解析（或点击上方「查看答案与解析」提前查看）。</div></div>`;
   } else if (noteText.trim()) {
     analysisBodyHtml = `<div class="analysis-box">${formatAnalysisHtml(noteText)}</div>`;
   } else {
@@ -1431,11 +1481,13 @@ function renderStage(filtered, q) {
     btn.onclick = () => {
       if (state.mode === "study") return;
       const chosen = btn.dataset.opt;
-      state.answers[q.id] = chosen;
+      sessionAnswers[q.id] = chosen;
       if (chosen !== q.answer) {
+        const isNewWrong = !state.wrongFlags[q.id];
         state.wrongFlags[q.id] = true;
+        persistState();
+        if (isNewWrong) showToast("答错了，已自动记入错题本");
       }
-      persistState();
       renderAll();
     };
   });
@@ -1448,9 +1500,8 @@ function renderStage(filtered, q) {
 
   const redoBtn = document.getElementById("redoBtn");
   if (redoBtn) redoBtn.onclick = () => {
-    delete state.answers[q.id];
+    delete sessionAnswers[q.id];
     delete revealedMap[q.id];
-    persistState();
     renderAll();
   };
 
@@ -1464,9 +1515,6 @@ function renderStage(filtered, q) {
   document.getElementById("toggleWrongBtn").onclick = () => {
     if (isWrongItem(q)) {
       delete state.wrongFlags[q.id];
-      if (state.answers[q.id] && state.answers[q.id] !== q.answer) {
-        delete state.answers[q.id];
-      }
       showToast("已移出错题本");
     } else {
       state.wrongFlags[q.id] = true;
@@ -1706,7 +1754,6 @@ document.getElementById("importBackupFile").addEventListener("change", async (e)
   try {
     const parsed = JSON.parse(await file.text());
     if (parsed.type === "cb_bank_backup_v1" && parsed.state) {
-      state.answers = Object.assign({}, state.answers, parsed.state.answers || {});
       state.notes = Object.assign({}, state.notes, parsed.state.notes || {});
       state.favorites = Object.assign({}, state.favorites, parsed.state.favorites || {});
       state.wrongFlags = Object.assign({}, state.wrongFlags, parsed.state.wrongFlags || {});
@@ -1804,15 +1851,13 @@ document.getElementById("mergeBankFile").addEventListener("change", async (e) =>
   }
 });
 
-// Reset answers only
+// Reset session answers manually
 document.getElementById("resetAnswersBtn").addEventListener("click", () => {
-  if (!confirm("确定清空所有已选作答记录吗？（内置解析、你写的自定义解析和收藏都会完整保留）")) return;
-  state.answers = {};
+  sessionAnswers = {};
   revealedMap = {};
-  persistState();
   renderAll();
   dataModal.classList.remove("open");
-  showToast("已清空作答记录，解析和收藏已保留");
+  showToast("已重置本轮作答状态，错题本、解析和收藏已保留");
 });
 
 // Keyboard shortcuts
@@ -1846,7 +1891,7 @@ document.addEventListener("keydown", (e) => {
     const ta = document.getElementById("noteTextarea");
     if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
   } else if (e.key === " ") {
-    if (state.mode === "practice" && !state.answers[current.id]) {
+    if (state.mode === "practice" && !sessionAnswers[current.id]) {
       e.preventDefault();
       revealedMap[current.id] = !revealedMap[current.id];
       renderAll();
@@ -1856,9 +1901,13 @@ document.addEventListener("keydown", (e) => {
     if (current.options[optIdx]) {
       e.preventDefault();
       const chosen = current.options[optIdx].label;
-      state.answers[current.id] = chosen;
-      if (chosen !== current.answer) state.wrongFlags[current.id] = true;
-      persistState();
+      sessionAnswers[current.id] = chosen;
+      if (chosen !== current.answer) {
+        const isNewWrong = !state.wrongFlags[current.id];
+        state.wrongFlags[current.id] = true;
+        persistState();
+        if (isNewWrong) showToast("答错了，已自动记入错题本");
+      }
       renderAll();
     }
   }
